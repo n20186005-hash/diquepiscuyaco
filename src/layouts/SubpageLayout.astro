@@ -60,7 +60,7 @@ const { slug, title, description, crumb, intro, sections, faq, related, showGall
 const place = Astro.props.place ?? visitorDetails[slug];
 const relatedGuides = slug === 'nearby' || related.some((item) => item.href === nearbyLink.href) ? related : [...related, nearbyLink];
 const site = Astro.site ? Astro.site.href.replace(/\/$/, '') : 'https://diquepiscuyaco.com';
-const canonical = `${site}/es/${slug}`;
+const canonical = `${site}/es/${slug}/`;
 const alternates = { es: canonical };
 const galleryImages = (galleryImagesData as string[]).map((src) => ({ src }));
 
@@ -68,7 +68,7 @@ const breadcrumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${site}/es` },
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${site}/es/` },
     { '@type': 'ListItem', position: 2, name: crumb, item: canonical },
   ],
 };

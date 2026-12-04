@@ -5,9 +5,8 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://diquepiscuyaco.com',
-  // Consistently emit clean URLs without trailing slash (canonical = /es, /en, …).
-  // /es/ → /es etc. is handled by public/_redirects on Cloudflare Pages.
-  trailingSlash: 'never',
+  // Cloudflare Pages serves directory index.html files at trailing-slash URLs.
+  trailingSlash: 'always',
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'en', 'zh', 'it'],
@@ -16,7 +15,7 @@ export default defineConfig({
     },
   },
   redirects: {
-    '/': '/es',
+    '/': '/es/',
   },
   integrations: [
     sitemap({
