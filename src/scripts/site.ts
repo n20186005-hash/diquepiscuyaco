@@ -26,7 +26,7 @@ document.querySelectorAll<HTMLButtonElement>('.lang-btn[data-locale]').forEach((
     } else {
       segs.unshift(l);
     }
-    window.location.href = '/' + segs.join('/') + window.location.hash;
+    window.location.href = '/' + segs.join('/') + '/' + window.location.hash;
   });
 });
 

@@ -21,12 +21,13 @@ interface Props {
 const { locale, title, description, pathOverride, includeSchema = true, noindex = false, alternates: alternatesOverride, ogTitle: ogTitleProp, ogDescription: ogDescriptionProp } = Astro.props as Props;
 const cfg = localeConfig[locale] || localeConfig.es;
 const site = Astro.site ? Astro.site.href.replace(/\/$/, '') : 'https://diquepiscuyaco.com';
-const canonical = pathOverride ? `${site}${pathOverride}` : `${site}/${locale}`;
+const routePath = pathOverride ?? `/${locale}`;
+const canonical = `${site}${routePath.replace(/\/$/, '')}/`;
 const alternates: Record<string, string> = alternatesOverride || {
-  es: `${site}/es`,
-  en: `${site}/en`,
-  zh: `${site}/zh`,
-  it: `${site}/it`,
+  es: `${site}/es/`,
+  en: `${site}/en/`,
+  zh: `${site}/zh/`,
+  it: `${site}/it/`,
 };
 const ogImage = new URL(Astro.props.imagePath || '/gallery/dique-piscu-yaco-01.jpg', site).href;
 const seo = getSeo(locale);
