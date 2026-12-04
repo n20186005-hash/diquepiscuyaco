@@ -20,16 +20,18 @@ const related = [
   title={`${guide.name} | Cómo llegar y qué ver`}
   description={`${guide.name}, ${guide.locality}. ${guide.about}`}
   crumb={guide.name}
-  intro={guide.about}
-  place={{ name: guide.name, area: guide.locality, kind: guide.kind, map, source: guide.source, photo: guide.photo, photoSource: guide.photoSource, operator: guide.operator, trailheadMap: guide.trailhead && placeMap(`${guide.trailhead}, ${guide.locality}`) }}
+  intro={`${guide.kind} en ${guide.locality}`}
+  place={{ name: guide.name, area: guide.locality, kind: guide.kind, map, source: guide.source, photo: guide.photo, photoSource: guide.photoSource, operator: guide.operator, operatorSource: guide.operatorSource, about: guide.about, trailheadMap: guide.trailhead && placeMap(`${guide.trailhead}, ${guide.locality}`) }}
   sections={[
+    { heading: 'Consejos para la visita', body: guide.tip },
+    { heading: 'Qué observar', body: guide.observations },
     { heading: 'Cómo llegar', body: guide.access },
     { heading: 'Recorrido recomendado', body: `<ol><li>${guide.access}</li><li>${guide.walk}</li></ol>` },
     { heading: 'Dónde sacar fotos', body: guide.angle },
-    { heading: 'Consejos para la visita', body: guide.tip },
   ]}
   faq={[
     { question: `¿Cómo llego a ${guide.name}?`, answer: guide.access },
+    ...(guide.extraFaq ? [guide.extraFaq] : []),
     { question: '¿Qué recorrido conviene hacer?', answer: guide.walk },
     { question: '¿Desde dónde saco fotos?', answer: guide.angle },
     { question: '¿Qué debo tener en cuenta antes de ir?', answer: guide.tip },

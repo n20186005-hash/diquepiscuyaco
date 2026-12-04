@@ -25,6 +25,8 @@ interface Place {
   source: string;
   photo?: string;
   photoSource?: string;
+  operatorSource?: string;
+  about?: string;
   trailheadMap?: string;
   operator?: string;
   access?: string;
@@ -119,12 +121,22 @@ function renderText(text: string): string {
       </nav>
       <h1 class="sub-title">{title.split(' | ')[0]}</h1>
       {intro && <p class="sub-intro" set:html={renderText(intro)}></p>}
-      {place && <p class="sub-intro"><a href={place.map}>Ubicación en Google Maps</a></p>}
+      {place && <p class="sub-intro"><a href={place.map}>Ver {place.name} en Google Maps</a></p>}
     </div>
   </header>
 
   <!-- Content -->
   <main class="sub-main">
+    {place?.about && (
+      <section class="sub-section">
+        <h2 class="sub-h2">Sobre {place.name}</h2>
+        <div class="sub-prose">
+          {place.operator && <p><strong>Entidad responsable:</strong> <a href={place.operatorSource ?? place.source}>{place.operator}</a>.</p>}
+          <p>{place.about}</p>
+          <p><a href={place.source}>Información local sobre la visita</a></p>
+        </div>
+      </section>
+    )}
     {place && (
       <section class="sub-section">
         <h2 class="sub-h2">Datos para la visita</h2>
@@ -136,7 +148,7 @@ function renderText(text: string): string {
           </dl>
           {place.access && <p>{place.access}</p>}
           {place.trailheadMap && <p><a href={place.trailheadMap}>Cómo llegar al inicio del sendero</a></p>}
-          <p><a href={place.source}>Ficha turística y contacto</a> · <a href={place.map}>Ubicación y reseñas en Google Maps</a></p>
+          <p><a href={place.source}>Ficha turística y contacto</a> · <a href={place.map}>Mapa y reseñas de {place.name}</a></p>
           {place.photo && <figure><img src={place.photo} alt={place.name} loading="lazy" referrerpolicy="no-referrer" /><figcaption><a href={place.photoSource ?? place.source}>Fuente de la fotografía</a></figcaption></figure>}
         </div>
       </section>
