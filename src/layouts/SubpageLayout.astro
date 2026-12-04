@@ -1,4 +1,5 @@
 ---
+import { nearbyLink, placeMap } from '../lib/nearby';
 import BaseLayout from './BaseLayout.astro';
 import galleryImagesData from '../gallery-data.json';
 
@@ -16,7 +17,27 @@ interface Related {
   text: string;
 }
 
+interface Place {
+  name: string;
+  area: string;
+  kind: string;
+  map: string;
+  source: string;
+  photo?: string;
+  operator?: string;
+  access?: string;
+}
+
+const visitorDetails: Record<string, Place> = {
+  'cortaderas-san-luis': { name: 'Cortaderas', area: 'Cortaderas, departamento Chacabuco', kind: 'Localidad serrana', map: placeMap('Cortaderas'), source: 'https://www.cortaderas.ar/', operator: 'Municipalidad de Cortaderas', access: 'Desde Merlo, seguí la RP 1 hacia el sur. Cortaderas y Villa Elena tienen accesos distintos a cada lado de la ruta.' },
+  'que-hacer-en-merlo-san-luis': { name: 'Villa de Merlo', area: 'Villa de Merlo, departamento Junín', kind: 'Guía de la ciudad', map: placeMap('Plaza Marqués de Sobremonte, Villa de Merlo'), source: 'https://villademerlo.tur.ar/pagina/circuitos/', operator: 'Secretaría de Turismo de Villa de Merlo', access: 'Usá la plaza fundacional como punto de partida para el centro. Para el Mirador del Sol y el Filo Serrano, tomá el circuito serrano.' },
+  'diques-en-san-luis': { name: 'Dique Piscu Yaco', area: 'Cortaderas, departamento Chacabuco', kind: 'Embalse recreativo', map: placeMap('Dique Piscu Yaco, Cortaderas'), source: 'https://www.cortaderas.ar/turismo/2510ac1c-e0f2-403d-a20f-a3f95bdea203', access: 'Para Piscu Yaco, salí en el km 25,5 de la RP 1 y seguí el acceso asfaltado al embalse. La ubicación corresponde al dique de Cortaderas.' },
+  'circuito-sur-piscu-yaco': { name: 'Circuito Sur por la RP 1', area: 'Costa de los Comechingones', kind: 'Circuito en auto', map: placeMap('Dique Piscu Yaco, Cortaderas'), source: 'https://villademerlo.tur.ar/pagina/circuitos/', access: 'Desde Merlo, seguí la RP 1 por Carpintería, Los Molles y Cortaderas. Después del dique, retomá la ruta hacia Villa Larca.' },
+  'fotos-dique-piscu-yaco': { name: 'Dique Piscu Yaco', area: 'Cortaderas, departamento Chacabuco', kind: 'Embalse recreativo', map: placeMap('Dique Piscu Yaco, Cortaderas'), source: 'https://www.cortaderas.ar/turismo/2510ac1c-e0f2-403d-a20f-a3f95bdea203', access: 'Tomá el acceso asfaltado desde el km 25,5 de la RP 1 para llegar al embalse y fotografiar la costa.' },
+};
+
 interface Props {
+  place?: Place;
   slug: string;
   title: string;
   description: string;
@@ -30,6 +51,8 @@ interface Props {
 }
 
 const { slug, title, description, crumb, intro, sections, faq, related, showGallery = false, galleryAlt = 'Dique Piscu Yaco' } = Astro.props as Props;
+const place = Astro.props.place ?? visitorDetails[slug];
+const relatedGuides = slug === 'nearby' || related.some((item) => item.href === nearbyLink.href) ? related : [...related, nearbyLink];
 const site = Astro.site ? Astro.site.href.replace(/\/$/, '') : 'https://diquepiscuyaco.com';
 const canonical = `${site}/es/${slug}`;
 const alternates = { es: canonical };
@@ -86,18 +109,35 @@ function renderText(text: string): string {
   </nav>
 
   <!-- Hero -->
-  <header class="sub-hero">
+  <header class:list={["sub-hero", { "sub-hero-place": !!place?.photo }]} style={place?.photo ? `--place-photo: url("${place.photo}")` : undefined}>
     <div class="sub-hero-inner">
       <nav class="sub-breadcrumb" aria-label="Breadcrumb">
         <a href="/es">Inicio</a><span> / </span><span>{crumb}</span>
       </nav>
       <h1 class="sub-title">{title.split(' | ')[0]}</h1>
       {intro && <p class="sub-intro" set:html={renderText(intro)}></p>}
+      {place && <p class="sub-intro"><a href={place.map}>Ubicación en Google Maps</a></p>}
     </div>
   </header>
 
   <!-- Content -->
   <main class="sub-main">
+    {place && (
+      <section class="sub-section">
+        <h2 class="sub-h2">Datos para la visita</h2>
+        <div class="sub-prose">
+          <dl>
+            <dt>Zona</dt><dd>{place.area}, San Luis</dd>
+            <dt>Tipo de visita</dt><dd>{place.kind}</dd>
+            {place.operator && <><dt>Responsable local</dt><dd>{place.operator}</dd></>}
+          </dl>
+          {place.access && <p>{place.access}</p>}
+          <p><a href={place.source}>Ficha turística y contacto</a> · <a href={place.map}>Ubicación y reseñas en Google Maps</a></p>
+          {place.photo && <figure><img src={place.photo} alt={place.name} loading="lazy" referrerpolicy="no-referrer" /><figcaption><a href={place.source}>Fuente de la fotografía</a></figcaption></figure>}
+        </div>
+      </section>
+    )}
+
     {
       sections.map((sec) => (
         <section class="sub-section">
@@ -149,11 +189,11 @@ function renderText(text: string): string {
 
     <!-- Related cluster pages -->
     {
-      related.length > 0 && (
+      relatedGuides.length > 0 && (
         <section class="sub-section">
           <h2 class="sub-h2">También te puede interesar</h2>
           <div class="sub-related">
-            {related.map((r) => (
+            {relatedGuides.map((r) => (
               <a href={r.href} class="cluster-card">
                 <h4 style="font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--color-deep);margin:0 0 0.5rem;">{r.title}</h4>
                 <p style="font-size:0.85rem;color:var(--color-earth-soft);line-height:1.5;margin:0;">{r.text}</p>
@@ -246,6 +286,14 @@ function renderText(text: string): string {
     background-size: cover;
     background-position: center;
   }
+  .sub-hero-place {
+    background-image: linear-gradient(180deg, rgba(26, 46, 26, 0.76), rgba(26, 46, 26, 0.92)), var(--place-photo);
+  }
+  .sub-hero a { color: inherit; }
+  .sub-prose dt { font-weight: 600; }
+  .sub-prose dd { margin: 0 0 0.5rem; }
+  .sub-prose figure { margin: 1.25rem 0; }
+  .sub-prose figure img { width: 100%; max-height: 30rem; object-fit: contain; }
   .sub-hero-inner { max-width: 900px; margin: 0 auto; }
   .sub-breadcrumb { font-size: 0.8rem; color: rgba(255, 255, 255, 0.7); margin-bottom: 1.25rem; }
   .sub-breadcrumb a { color: rgba(255, 255, 255, 0.9); text-decoration: none; }
