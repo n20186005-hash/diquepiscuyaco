@@ -172,7 +172,7 @@ function renderText(text: string): string {
           <div class="faq-list">
             {faq.map((f) => (
               <div class="faq-item">
-                <button class="faq-question" data-faq type="button">
+                <button class="faq-question" data-faq type="button" aria-expanded="false">
                   <span style="color:var(--color-deep);font-weight:600;">{f.question}</span>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-icon">
                     <path d="M6 9l6 6 6-6"></path>
@@ -241,15 +241,6 @@ function renderText(text: string): string {
       reveals.forEach((el) => el.classList.add('visible'));
     }
 
-    // FAQ accordion
-    document.querySelectorAll<HTMLButtonElement>('.faq-question[data-faq]').forEach((q) => {
-      q.addEventListener('click', () => {
-        const item = q.closest('.faq-item');
-        if (!item) return;
-        const expanded = item.classList.toggle('expanded');
-        q.querySelector('.faq-icon')?.classList.toggle('rotated', expanded);
-      });
-    });
   </script>
 </BaseLayout>
 
