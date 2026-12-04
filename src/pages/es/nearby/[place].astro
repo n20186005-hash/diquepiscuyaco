@@ -11,7 +11,6 @@ const map = placeMap(`${guide.name}, ${guide.locality}`);
 const related = [
   nearbyLink,
   ...nearbyGuides.filter((item) => item.locality === guide.locality && item.slug !== guide.slug)
-    .slice(0, 3)
     .map((item) => ({ href: `/es/nearby/${item.slug}`, title: item.name, text: item.about })),
 ];
 ---
@@ -22,7 +21,7 @@ const related = [
   description={`${guide.name}, ${guide.locality}. ${guide.about}`}
   crumb={guide.name}
   intro={guide.about}
-  place={{ name: guide.name, area: guide.locality, kind: guide.kind, map, source: guide.source, photo: guide.photo, operator: guide.operator }}
+  place={{ name: guide.name, area: guide.locality, kind: guide.kind, map, source: guide.source, photo: guide.photo, photoSource: guide.photoSource, operator: guide.operator, trailheadMap: guide.trailhead && placeMap(`${guide.trailhead}, ${guide.locality}`) }}
   sections={[
     { heading: 'Cómo llegar', body: guide.access },
     { heading: 'Recorrido recomendado', body: `<ol><li>${guide.access}</li><li>${guide.walk}</li></ol>` },

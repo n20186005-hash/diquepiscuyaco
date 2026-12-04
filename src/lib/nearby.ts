@@ -11,6 +11,8 @@ export interface NearbyGuide {
   angle: string;
   tip: string;
   operator?: string;
+  photoSource?: string;
+  trailhead?: string;
 }
 
 export const nearbyGuides: NearbyGuide[] = [
@@ -477,6 +479,91 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "La caminata sigue el arroyo y una huella serrana. Cruzá la tranquera únicamente con el guía.",
     "angle": "Fotografiá la abertura de la gruta desde un apoyo firme y reservá un plano distinto para el valle.",
     "tip": "El ingreso requiere guía habilitado. Llevá calzado para sendero y agua."
+  },
+  {
+    "slug": "plaza-manuel-zalazar",
+    "name": "Plaza Manuel Zalazar",
+    "locality": "Carpintería",
+    "kind": "Plaza pública",
+    "source": "https://visitarsanluis.com/blog/post/plaza-manuel-zalazar",
+    "about": "La antigua toma de agua de Carpintería se reutilizó como biblioteca infantil, la Casita de Cuentos. En la misma plaza se conservan una rueda de carreta y el escenario de la Fiesta Provincial de los 101 Chivos.",
+    "access": "Desde la RP 1, entrá al centro de Carpintería. La plaza ocupa la manzana entre San Martín, Coronel Pringles, Manuel Zalazar y Belgrano.",
+    "walk": "Empezá por la Casita de Cuentos, seguí hacia la rueda de carreta y terminá por el lado de San Martín, frente a la capilla de Luján. Los juegos infantiles quedan dentro de la plaza.",
+    "angle": "Desde un sendero interior, encuadrá la Casita de Cuentos con los árboles de la plaza. Al atardecer, fijate en los faroles del Árbol de la Esperanza.",
+    "tip": "Si vas con chicos, dejá tiempo para los juegos. Para completar la parte histórica, seguí hacia el museo de Carpintería.",
+    "operator": "Municipalidad de Carpintería",
+    "photo": "/nearby-photos/plaza-manuel-zalazar.webp"
+  },
+  {
+    "slug": "plaza-san-martin-los-molles",
+    "name": "Plaza General San Martín",
+    "locality": "Los Molles",
+    "kind": "Plaza pública",
+    "source": "https://visitarsanluis.com/blog/post/plaza-general-san-martin-los-molles-san-luis",
+    "about": "La plaza se levantó en terrenos donados por la familia Chirino. La arboleda rodea el antiguo tanque de Obras Sanitarias, convertido en biblioteca, una parada que ayuda a entender cómo cambió el abastecimiento de agua del pueblo.",
+    "access": "Desde la RP 1, entrá a Los Molles por avenida 25 de Mayo. La plaza queda entre esa avenida, Pringles, Belgrano y Simeón Chirino.",
+    "walk": "Cruzá los senderos de la plaza hasta el edificio del antiguo tanque. Después seguí por Simeón Chirino hacia la jabonería o continuá el paseo histórico hasta el bebedero.",
+    "angle": "Desde el sendero frente a la biblioteca, dejá que las ramas enmarquen el antiguo tanque. Acercate para mostrar cómo se adaptó el edificio a su nuevo uso.",
+    "tip": "La cartelera de la biblioteca sirve para consultar actividades. Contá la visita a su interior aparte del paseo por la plaza.",
+    "operator": "Municipalidad de Los Molles",
+    "photo": "/nearby-photos/plaza-san-martin-los-molles.webp"
+  },
+  {
+    "slug": "inalen-los-molles",
+    "name": "Jabonería Artesanal Inalen",
+    "locality": "Los Molles",
+    "kind": "Taller artesanal",
+    "source": "https://visitarsanluis.com/localidad/los-molles/inalen-fabrica-de-jabones-artesanales",
+    "about": "En el taller de Los Molles se elaboran jabones mediante un proceso en frío. La visita permite conocer el papel de los aceites y las plantas aromáticas en la elaboración artesanal.",
+    "access": "Desde la plaza General San Martín, caminá por calle Simeón Chirino unos 200 m hacia el norte. El taller está sobre esa calle, sin numeración.",
+    "walk": "Consultá con el taller por la visita guiada. Durante el recorrido, preguntá por la mezcla de aceites y por las plantas aromáticas que se incorporan a cada preparación.",
+    "angle": "Pedí permiso para fotografiar la elaboración. Para un primer plano, buscá las distintas texturas en las pastillas o en los ingredientes de la muestra.",
+    "tip": "Si tu interés es ver la elaboración, acordá la visita antes de ir. Podés combinarla a pie con el antiguo tanque de la plaza.",
+    "operator": "Jabonería Artesanal Inalen",
+    "photo": "/nearby-photos/inalen-los-molles.webp"
+  },
+  {
+    "slug": "iglesia-la-merced-villa-larca",
+    "name": "Iglesia Nuestra Señora de La Merced",
+    "locality": "Villa Larca",
+    "kind": "Iglesia histórica",
+    "source": "https://agenciasanluis.com/2025/09/22/1096347-villa-larca-un-pueblo-bajo-la-proteccion-de-nuestra-senora-de-la-merced/",
+    "about": "El templo actual se terminó en 1950, en el mismo solar en el que se levantaba la iglesia anterior. En el interior se conservan la imagen de la Virgen y algunas de las antiguas campanas. La devoción ya aparece en un testamento local de 1750.",
+    "access": "Entrá desde la RP 1 al casco de Villa Larca. La iglesia se encuentra frente a la plaza del pueblo. El acceso al Chorro de San Ignacio queda fuera del casco, hacia el sur.",
+    "walk": "Empezá frente al templo para reconocer la relación entre la iglesia y la plaza. Si está abierto, buscá la imagen de La Merced y consultá por las campanas del edificio anterior.",
+    "angle": "Desde la plaza podés abarcar la fachada. En el interior, respetá el culto y pedí permiso antes de sacar fotos.",
+    "tip": "Si combinás la visita con la cascada, reservá la caminata serrana para las horas de luz y dejá el casco como parada de regreso.",
+    "operator": "Administración Pastoral de la Costa, Diócesis de San Luis",
+    "photo": "/nearby-photos/iglesia-la-merced-villa-larca.webp"
+  },
+  {
+    "slug": "capilla-san-pedro-papagayos",
+    "name": "Capilla San Pedro Apóstol",
+    "locality": "Papagayos",
+    "kind": "Capilla histórica",
+    "source": "https://agenciasanluis.com/2024/06/29/953922-el-pueblo-de-papagayos-honro-a-su-santo-patrono-con-una-misa-y-procesion/",
+    "about": "Frente a la plaza de Papagayos se reconoce la capilla por su fachada de piedra y el campanario lateral. El templo se bendijo en 1960, después de que los vecinos eligieran a San Pedro como patrono en 1954.",
+    "access": "Desde la RP 1, entrá al casco de Papagayos y buscá la capilla sobre calle 29 de Junio, frente a la plaza central.",
+    "walk": "Mirá la fachada desde la plaza y cruzá a la vereda de la capilla para observar la piedra de cerca. La fiesta patronal se celebra el 29 de junio y la procesión pasa por las calles del casco.",
+    "angle": "Usá una diagonal desde la plaza para incluir el campanario junto con la entrada. En días de celebración, dejá libre la vereda.",
+    "tip": "Si el templo está cerrado, la fachada se aprecia desde la plaza. Para los horarios de culto, consultá a la pastoral local.",
+    "operator": "Administración Pastoral de la Costa, Diócesis de San Luis",
+    "photo": "/nearby-photos/capilla-san-pedro-papagayos.webp",
+    "photoSource": "https://agenciasanluis.com/2026/10/26/1224733-miercoles-28-papagayos-celebra-62-anos-de-autonomia-entre-palmeras-sierras-y-tradiciones/"
+  },
+  {
+    "slug": "cascada-escondida-papagayos",
+    "name": "Cascada Escondida de Papagayos",
+    "locality": "Papagayos",
+    "kind": "Cascada y senderismo guiado",
+    "source": "https://visitarsanluis.com/blog/post/cascada-escondida",
+    "about": "Esta caída de unos cinco metros se encuentra en el brazo norte del arroyo Papagayos. En la confluencia, el itinerario se separa del que sigue por el brazo sur hacia la Laguna de Cristal.",
+    "access": "Desde Papagayos seguí la RP 1 hacia el sur, pasá el puente sobre el arroyo y tomá el desvío al balneario. Ese es el punto de encuentro con el guía para continuar a pie.",
+    "walk": "Remontá el arroyo desde el balneario con un guía local. Pasá por el dique Parrillas y la Olla El Reloj hasta la confluencia. Tomá el brazo norte para llegar a la Cascada Escondida y regresá por la misma senda.",
+    "angle": "Desde una superficie firme indicada por el guía, usá un encuadre vertical para reunir la caída y la roca del cauce.",
+    "tip": "Llevá calzado con agarre, agua y tiempo para volver con luz. Consultá antes de salir por el estado del arroyo y los cruces.",
+    "photo": "/nearby-photos/cascada-escondida-papagayos.webp",
+    "trailhead": "Balneario y Camping Municipal de Papagayos"
   }
 ];
 
