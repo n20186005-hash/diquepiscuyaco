@@ -24,6 +24,8 @@ interface Place {
   map: string;
   source: string;
   photo?: string;
+  photoSource?: string;
+  trailheadMap?: string;
   operator?: string;
   access?: string;
 }
@@ -133,8 +135,9 @@ function renderText(text: string): string {
             {place.operator && <><dt>Responsable local</dt><dd>{place.operator}</dd></>}
           </dl>
           {place.access && <p>{place.access}</p>}
+          {place.trailheadMap && <p><a href={place.trailheadMap}>Cómo llegar al inicio del sendero</a></p>}
           <p><a href={place.source}>Ficha turística y contacto</a> · <a href={place.map}>Ubicación y reseñas en Google Maps</a></p>
-          {place.photo && <figure><img src={place.photo} alt={place.name} loading="lazy" referrerpolicy="no-referrer" /><figcaption><a href={place.source}>Fuente de la fotografía</a></figcaption></figure>}
+          {place.photo && <figure><img src={place.photo} alt={place.name} loading="lazy" referrerpolicy="no-referrer" /><figcaption><a href={place.photoSource ?? place.source}>Fuente de la fotografía</a></figcaption></figure>}
         </div>
       </section>
     )}
