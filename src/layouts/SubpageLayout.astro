@@ -97,6 +97,7 @@ function renderText(text: string): string {
   ogDescription={description}
   pathOverride={`/es/${slug}`}
   alternates={alternates}
+  imagePath={place?.photo}
   includeSchema={false}
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbLd)}></script>
@@ -328,6 +329,7 @@ function renderText(text: string): string {
   .sub-prose { font-size: 1.02rem; line-height: 1.85; color: var(--color-earth-soft); }
   .sub-prose p { margin: 0 0 1.1rem; }
   .sub-prose ul { padding-left: 1.4rem; margin: 0 0 1.1rem; }
+  .sub-prose ol { list-style: decimal; padding-left: 1.4rem; margin: 0 0 1.1rem; }
   .sub-prose li { margin-bottom: 0.5rem; }
   .sub-prose strong { color: var(--color-deep); }
 

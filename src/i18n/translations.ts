@@ -183,7 +183,8 @@ export const translations: Record<Locale, Translations> = {
       { question: "参观时有什么注意事项？", answer: "高原日照强烈、气候干燥，请注意防晒与补水；山区昼夜温差大。请保持安静观鸟、带走所有垃圾、不在水体中使用化学洗涤剂，共同守护这片“飞鸟的水坑”。" }
     ]},
     location: { title: "地图位置", address: "C2XV+QM\nCortaderas\nSan Luis\nArgentina（阿根廷 圣路易斯省）", openMaps: "在 Google Maps 查看位置" },
-    footer: { callToAction: "作为圣路易斯山间珍贵的公共水体，请与我们一起爱护环境、保护这片“飞鸟的水坑”。保持景区整洁，让更多人得以共享这份山水之美。", text: "© 2026 皮斯库亚科水库指南 · 保留所有权利。\n本网站是一个独立的第三方科普指南项目，致力于准确传播 Dique Piscu Yaco 的信息。我们与阿根廷政府或任何官方机构均无隶属关系。", made: "本网站是一个独立的非盈利科普项目，为探索者与学习者而建。", linksTitle: "友情链接", links: ARGENTINA_LINKS, quicklinks: { reach: "怎么去", beaches: "海滩", things: "玩什么", map: "地图" } }
+    footer: { callToAction: "作为圣路易斯山间珍贵的公共水体，请与我们一起爱护环境、保护这片“飞鸟的水坑”。保持景区整洁，让更多人得以共享这份山水之美。", text: "© 2026 皮斯库亚科水库指南 · 保留所有权利。\n本网站是一个独立的第三方科普指南项目，致力于准确传播 Dique Piscu Yaco 的信息。我们与阿根廷政府或任何官方机构均无隶属关系。", made: "本网站是一个独立的非盈利科普项目，为探索者与学习者而建。", linksTitle: "友情链接", links: ARGENTINA_LINKS },
+    quicklinks: { reach: "怎么去", beaches: "海滩", things: "玩什么", map: "地图" },
   },
   en: {
     nav: { history: "Culture & History", architecture: "The Reservoir", monuments: "Activities", eco: "Eco Responsibility", visiting: "Visit Info", transportation: "Transportation", gallery: "Gallery", reviews: "Reviews", faq: "FAQ", location: "Location" },
@@ -331,7 +332,8 @@ export const translations: Record<Locale, Translations> = {
       { question: "What should I keep in mind when visiting?", answer: "The highlands are sunny and dry — protect yourself from the sun and drink water; temperatures swing day to night. Stay quiet for birding, take all rubbish, and avoid chemicals in the water to help protect this ‘birds’ watering place’." }
     ]},
     location: { title: "Map Location", address: "C2XV+QM\nCortaderas\nSan Luis\nArgentina", openMaps: "View Location on Google Maps" },
-    footer: { callToAction: "As a precious public water body in the San Luis mountains, please join us in caring for the environment and protecting this 'birds' watering place'. Keep it clean so more people can share its beauty.", text: "© 2026 Dique Piscu Yaco Guide · All rights reserved.\nThis website is an independent third-party educational guide dedicated to sharing accurate information about Dique Piscu Yaco. We are not affiliated with the Argentine government or any official authority.", made: "This is an independent non-profit educational project, made for explorers and learners.", linksTitle: "Friendly Links", links: ARGENTINA_LINKS, quicklinks: { reach: "How to get there", beaches: "Beaches", things: "What to do", map: "Map" } }
+    footer: { callToAction: "As a precious public water body in the San Luis mountains, please join us in caring for the environment and protecting this 'birds' watering place'. Keep it clean so more people can share its beauty.", text: "© 2026 Dique Piscu Yaco Guide · All rights reserved.\nThis website is an independent third-party educational guide dedicated to sharing accurate information about Dique Piscu Yaco. We are not affiliated with the Argentine government or any official authority.", made: "This is an independent non-profit educational project, made for explorers and learners.", linksTitle: "Friendly Links", links: ARGENTINA_LINKS },
+    quicklinks: { reach: "How to get there", beaches: "Beaches", things: "What to do", map: "Map" },
   },
   es: {
     nav: { history: "Cultura e Historia", architecture: "El Embalse", monuments: "Actividades", eco: "Responsabilidad Ecológica", visiting: "Información", transportation: "Transporte", gallery: "Galería", reviews: "Reseñas", faq: "FAQ", location: "Ubicación" },
@@ -650,6 +652,7 @@ export const translations: Record<Locale, Translations> = {
       { question: "Cosa bisogna tener presente visitando?", answer: "L'altopiano è soleggiato e secco: proteggiti dal sole e idratati; c'è forte escursione termica. Silenzio per il birdwatching, porta via i rifiuti ed evita sostanze chimiche nell'acqua per proteggere questo ‘abbeveratoio degli uccelli’." }
     ]},
     location: { title: "Posizione", address: "C2XV+QM\nCortaderas\nSan Luis\nArgentina", openMaps: "Vedi su Google Maps" },
-    footer: { callToAction: "Come corpo idrico pubblico e prezioso delle sierras di San Luis, unisciti a noi per prenderti cura dell'ambiente e proteggere questo 'abbeveratoio degli uccelli'. Mantienilo pulito perché più persone possano condividere la sua bellezza.", text: "© 2026 Guida di Dique Piscu Yaco · Tutti i diritti riservati.\nQuesto sito è un progetto indipendente di guida educativa, dedicato a diffondere informazioni accurate su Dique Piscu Yaco. Non siamo affiliati con il governo argentino né con alcuna autorità ufficiale.", made: "Questo è un progetto educativo non profit, fatto per esploratori e apprendisti.", linksTitle: "Link Amici", links: ARGENTINA_LINKS, quicklinks: { reach: "Come arrivare", beaches: "Spiagge", things: "Cosa fare", map: "Mappa" } }
+    footer: { callToAction: "Come corpo idrico pubblico e prezioso delle sierras di San Luis, unisciti a noi per prenderti cura dell'ambiente e proteggere questo 'abbeveratoio degli uccelli'. Mantienilo pulito perché più persone possano condividere la sua bellezza.", text: "© 2026 Guida di Dique Piscu Yaco · Tutti i diritti riservati.\nQuesto sito è un progetto indipendente di guida educativa, dedicato a diffondere informazioni accurate su Dique Piscu Yaco. Non siamo affiliati con il governo argentino né con alcuna autorità ufficiale.", made: "Questo è un progetto educativo non profit, fatto per esploratori e apprendisti.", linksTitle: "Link Amici", links: ARGENTINA_LINKS },
+    quicklinks: { reach: "Come arrivare", beaches: "Spiagge", things: "Cosa fare", map: "Mappa" },
   }
 };

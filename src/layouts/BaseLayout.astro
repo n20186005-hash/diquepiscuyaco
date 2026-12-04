@@ -15,6 +15,7 @@ interface Props {
   alternates?: Record<string, string>;
   ogTitle?: string;
   ogDescription?: string;
+  imagePath?: string;
 }
 
 const { locale, title, description, pathOverride, includeSchema = true, noindex = false, alternates: alternatesOverride, ogTitle: ogTitleProp, ogDescription: ogDescriptionProp } = Astro.props as Props;
@@ -27,7 +28,7 @@ const alternates: Record<string, string> = alternatesOverride || {
   zh: `${site}/zh`,
   it: `${site}/it`,
 };
-const ogImage = `${site}/gallery/dique-piscu-yaco-01.jpg`;
+const ogImage = new URL(Astro.props.imagePath || '/gallery/dique-piscu-yaco-01.jpg', site).href;
 const seo = getSeo(locale);
 const pageOgTitle = ogTitleProp || seo.ogTitle;
 const pageOgDescription = ogDescriptionProp || seo.ogDescription;
@@ -55,7 +56,7 @@ const xDefault = alternates.es || Object.values(alternates)[0] || canonical;
     <meta property="og:locale" content={cfg.ogLocale} />
     {
       Object.values(localeConfig)
-        .filter((c) => c.ogLocale !== cfg.ogLocale)
+        .filter((c) => c.ogLocale !== cfg.ogLocale && Object.keys(alternates).some((lang) => localeConfig[lang as Locale]?.ogLocale === c.ogLocale))
         .map((c) => <meta property="og:alternate_locale" content={c.ogLocale} />)
     }
     <meta property="og:url" content={canonical} />
