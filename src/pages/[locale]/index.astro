@@ -31,6 +31,57 @@ const GOOGLE_REVIEWS = [
   { name: 'Lucas P.', avatar: 'LP', rating: 5, date: '2024-09-08', text: 'El atardecer en el dique es espectacular. Agua en calma, sierras coloradas y mucha paz. Un tesoro de San Luis.' },
 ];
 
+const reviewTranslations: Record<Locale, Record<string, string>> = {
+  "es": {
+    "GR": "Un lugar encantador cerca de Villa de Merlo. Aguas tranquilas y naturaleza, ideal para hacer kayak y un picnic en familia.",
+    "ST": "Un embalse serrano tranquilo cerca de Merlo. El agua calma es ideal para hacer kayak y observar aves. Recomiendo dedicarle media jornada.",
+    "张": "El Dique Piscu Yaco es muy tranquilo. En el agua verde se reflejan las sierras y es un buen lugar para remar y observar aves. Es fácil llegar en auto desde Villa de Merlo y vale la pena la visita."
+  },
+  "en": {
+    "ML": "A beautiful spot in the Conlara Valley. The clear water and the mountains behind it make it a great place to unwind for a weekend.",
+    "GR": "A lovely spot near Villa de Merlo. Calm water and a natural setting make it ideal for kayaking and a family picnic.",
+    "张": "Dique Piscu Yaco is very quiet. The green water reflects the mountains, and it is a great spot for paddling and birdwatching. It is an easy drive from Villa de Merlo and well worth the visit.",
+    "CF": "A lovely place to spend the day. We brought our bikes and walked along the shore. Mind the sun and bring sunscreen and water.",
+    "LP": "The sunset at the reservoir is spectacular. Calm water, red hills and plenty of peace. A San Luis treasure."
+  },
+  "zh": {
+    "ML": "孔拉拉山谷里一处漂亮的地方。水很清，背后就是群山，很适合周末来放松。",
+    "GR": "离梅洛镇不远，水面平静，四周都是自然景色，适合划皮划艇和全家野餐。",
+    "ST": "梅洛附近一座安静的山间水库。水面平稳，很适合划皮划艇和观鸟，推荐安排半天。",
+    "CF": "很适合玩一天。我们带了自行车，也沿着岸边散步。阳光很强，记得带防晒用品和水。",
+    "LP": "水库的日落很壮观。水面平静，群山泛红，四周十分安静，是圣路易斯的一处宝地。"
+  },
+  "it": {
+    "ML": "Un posto bellissimo nella valle del Conlara. L’acqua limpida e le montagne sullo sfondo sono perfette per staccare durante il fine settimana.",
+    "ST": "Un invaso di montagna tranquillo vicino a Merlo. L’acqua calma è ideale per il kayak e il birdwatching. Consiglio una visita di mezza giornata.",
+    "张": "Il Dique Piscu Yaco è molto tranquillo. L’acqua verde riflette le montagne ed è un ottimo posto per pagaiare e osservare gli uccelli. È comodo da raggiungere in auto da Villa de Merlo e merita la visita.",
+    "CF": "Un bel posto per trascorrere la giornata. Abbiamo portato le biciclette e passeggiato lungo la riva. Attenzione al sole: portate crema solare e acqua.",
+    "LP": "Il tramonto sull’invaso è spettacolare. Acqua calma, montagne rossastre e tanta pace. Un tesoro di San Luis."
+  }
+};
+const localLabels: Record<Locale, [string, string, string]> = {
+  "es": [
+    "Cambiar tema",
+    "Guías de los alrededores",
+    "Traducción"
+  ],
+  "en": [
+    "Toggle theme",
+    "Nearby attraction guides (Spanish)",
+    "Translation"
+  ],
+  "zh": [
+    "切换主题",
+    "周边景点指南（西班牙语）",
+    "译文"
+  ],
+  "it": [
+    "Cambia tema",
+    "Guide dei dintorni (in spagnolo)",
+    "Traduzione"
+  ]
+};
+
 function renderText(text: string): string {
   if (!text) return '';
   return text
@@ -81,7 +132,7 @@ const transportSections = [
         <a href="#faq">{t.nav.faq}</a>
         <a href="#location">{t.nav.location}</a>
       </div>
-      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme" type="button">
+      <button id="theme-toggle" class="theme-toggle-btn" aria-label={localLabels[locale][0]} type="button">
         <span class="theme-icon-sun">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
@@ -547,12 +598,12 @@ const transportSections = [
                 </div>
                 <div class="review-rating">{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</div>
               </div>
-              <p class="review-text">{review.text}</p>
+              <p class="review-text">{reviewTranslations[locale][review.avatar] ?? review.text}</p>
               <div class="review-source">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                   <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#4285F4"></path>
                 </svg>
-                Google
+                Google{reviewTranslations[locale][review.avatar] && ` · ${localLabels[locale][2]}`}
               </div>
             </div>
           ))
@@ -575,6 +626,11 @@ const transportSections = [
         </div>
       </div>
     </div>
+    {locale !== 'es' && (
+      <p class="reveal" style="text-align:center;margin-top:1.5rem;">
+        <a href={nearbyLink.href} hreflang="es" class="google-maps-btn">{localLabels[locale][1]}</a>
+      </p>
+    )}
     <div class="reveal">
       <div style="text-align:center;margin-top:3rem;">
         <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" class="google-maps-btn">

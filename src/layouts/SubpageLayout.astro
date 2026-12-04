@@ -30,6 +30,8 @@ interface Place {
   trailheadMap?: string;
   operator?: string;
   access?: string;
+  address?: string;
+  hoursLabel?: string;
 }
 
 const visitorDetails: Record<string, Place> = {
@@ -116,12 +118,18 @@ function renderText(text: string): string {
   <!-- Hero -->
   <header class:list={["sub-hero", { "sub-hero-place": !!place?.photo }]} style={place?.photo ? `--place-photo: url("${place.photo}")` : undefined}>
     <div class="sub-hero-inner">
-      <nav class="sub-breadcrumb" aria-label="Breadcrumb">
+      <nav class="sub-breadcrumb" aria-label="Ruta de navegación">
         <a href="/es">Inicio</a><span> / </span><span>{crumb}</span>
       </nav>
       <h1 class="sub-title">{title.split(' | ')[0]}</h1>
       {intro && <p class="sub-intro" set:html={renderText(intro)}></p>}
       {place && <p class="sub-intro"><a href={place.map}>Ver {place.name} en Google Maps</a></p>}
+      {place?.address && (
+        <p class="sub-intro">
+          {place.hoursLabel && <>{place.hoursLabel} · </>}
+          <a href={place.map}>Calificaciones y reseñas en Google Maps</a>
+        </p>
+      )}
     </div>
   </header>
 
@@ -133,6 +141,7 @@ function renderText(text: string): string {
         <div class="sub-prose">
           {place.operator && <p><strong>Entidad responsable:</strong> <a href={place.operatorSource ?? place.source}>{place.operator}</a>.</p>}
           <p>{place.about}</p>
+          <slot name="introduction" />
           <p><a href={place.source}>Información local sobre la visita</a></p>
         </div>
       </section>
@@ -142,7 +151,8 @@ function renderText(text: string): string {
         <h2 class="sub-h2">Datos para la visita</h2>
         <div class="sub-prose">
           <dl>
-            <dt>Zona</dt><dd>{place.area}, San Luis</dd>
+            <dt>Localidad</dt><dd>{place.area}, San Luis</dd>
+            {place.address && <><dt>Dirección o punto de llegada</dt><dd>{place.address}</dd></>}
             <dt>Tipo de visita</dt><dd>{place.kind}</dd>
             {place.operator && <><dt>Responsable local</dt><dd>{place.operator}</dd></>}
           </dl>
@@ -162,6 +172,17 @@ function renderText(text: string): string {
         </section>
       ))
     }
+
+    {place?.address && (
+      <section class="sub-section">
+        <h2 class="sub-h2">Mapa y punto de llegada</h2>
+        <div class="sub-prose">
+          <p>{place.address}, San Luis, Argentina.</p>
+          <p><a href={place.map}>Abrir el mapa de {place.name}</a></p>
+          {place.trailheadMap && <p><a href={place.trailheadMap}>Navegar hasta el inicio del sendero</a></p>}
+        </div>
+      </section>
+    )}
 
     <!-- Gallery (optional) -->
     {

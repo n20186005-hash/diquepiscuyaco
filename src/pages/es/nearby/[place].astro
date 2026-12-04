@@ -8,6 +8,21 @@ export function getStaticPaths() {
 
 const { guide } = Astro.props;
 const map = placeMap(`${guide.name}, ${guide.locality}`);
+const lodgingByLocality: Record<string, string> = {
+  'Villa Elena, Cortaderas': 'Buscá cabaña en Villa Elena si salís temprano hacia la quebrada. Cortaderas sirve de base si también pensás ir al dique o seguir hacia Villa Larca.',
+  Cortaderas: 'Elegí Cortaderas para combinar el balneario y el dique sin volver a Merlo. Si vas a acampar, consultá la recepción municipal antes de reservar.',
+  'Los Molles': 'Una cabaña en Los Molles permite salir temprano hacia El Talar. Si venís principalmente por museos y servicios, alojate en el centro de Villa de Merlo y vení por la RP 1.',
+  'Villa Larca': 'Si vas a caminar al Chorro de San Ignacio, consultá por el acampe en el complejo. Para dormir en el pueblo, elegí una base cerca de la RP 1 y organizá el traslado al acceso.',
+  'Villa de Merlo': 'Alojarte en el centro te permite recorrer la plaza y la Avenida del Sol a pie. Para salir hacia los miradores, buscá alojamiento con acceso al circuito serrano y organizá el traslado de ida y vuelta.',
+  Papagayos: 'Para salir temprano con un guía, alojate en Papagayos o consultá la disponibilidad de acampe en el balneario. Villa Larca es otra base para unir ambas localidades por la RP 1.',
+  Carpintería: 'El centro de Carpintería facilita el recorrido a pie entre plaza y museo. Para combinar el pueblo con otras visitas por la RP 1, una cabaña cercana a la ruta simplifica los traslados.',
+};
+const lodging = lodgingByLocality[guide.locality];
+const heroHours: Record<string, string> = {
+  'capilla-villa-elena': 'Fines de semana y feriados',
+  'parque-recreativo-merlo': 'Todos los días, 8:00 a 23:00',
+  'chorro-de-san-ignacio': 'Complejo abierto todo el año',
+};
 const related = [
   nearbyLink,
   ...nearbyGuides.filter((item) => item.locality === guide.locality && item.slug !== guide.slug)
@@ -21,13 +36,17 @@ const related = [
   description={`${guide.name}, ${guide.locality}. ${guide.about}`}
   crumb={guide.name}
   intro={`${guide.kind} en ${guide.locality}`}
-  place={{ name: guide.name, area: guide.locality, kind: guide.kind, map, source: guide.source, photo: guide.photo, photoSource: guide.photoSource, operator: guide.operator, operatorSource: guide.operatorSource, about: guide.about, trailheadMap: guide.trailhead && placeMap(`${guide.trailhead}, ${guide.locality}`) }}
+  place={{ name: guide.name, area: guide.locality, kind: guide.kind, address: guide.address, hoursLabel: heroHours[guide.slug], map, source: guide.source, photo: guide.photo, photoSource: guide.photoSource, operator: guide.operator, operatorSource: guide.operatorSource, about: guide.about, trailheadMap: guide.trailhead && placeMap(`${guide.trailhead}, ${guide.locality}`) }}
   sections={[
-    { heading: 'Consejos para la visita', body: guide.tip },
-    { heading: 'Qué observar', body: guide.observations },
-    { heading: 'Cómo llegar', body: guide.access },
+    { heading: 'Horarios y mejor momento', body: guide.hours },
+    { heading: 'Entrada y precios', body: guide.admission },
+    { heading: 'Cómo llegar', body: `<p>${guide.access}</p><p>${guide.arrival}</p>` },
+    { heading: 'Historia y qué observar', body: guide.observations },
     { heading: 'Recorrido recomendado', body: `<ol><li>${guide.access}</li><li>${guide.walk}</li></ol>` },
+
     { heading: 'Dónde sacar fotos', body: guide.angle },
+    ...(lodging ? [{ heading: 'Dónde alojarse', body: lodging }] : []),
+    { heading: 'Opiniones de visitantes', body: `<a href="${map}">Ver calificaciones, fotos recientes y opiniones de ${guide.name} en Google Maps</a>.` },
   ]}
   faq={[
     { question: `¿Cómo llego a ${guide.name}?`, answer: guide.access },
@@ -35,7 +54,15 @@ const related = [
     { question: '¿Qué recorrido conviene hacer?', answer: guide.walk },
     { question: '¿Desde dónde saco fotos?', answer: guide.angle },
     { question: '¿Qué debo tener en cuenta antes de ir?', answer: guide.tip },
-    { question: '¿Dónde consulto por horarios o entradas?', answer: 'Usá la ficha turística enlazada arriba para consultar las condiciones de visita antes de salir.' },
+    { question: '¿Cuándo conviene ir o reservar?', answer: guide.hours },
+    { question: '¿Qué gastos de entrada tengo que prever?', answer: guide.admission },
   ]}
   related={related}
-/>
+>
+  <div slot="introduction">
+    <h3>Lo más destacado</h3>
+    <p>{guide.kind} · {guide.address}</p>
+    <h3>Cómo organizar la visita</h3>
+    <p>{guide.tip}</p>
+  </div>
+</SubpageLayout>

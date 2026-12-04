@@ -13,6 +13,10 @@ export interface NearbyGuide {
   operator?: string;
   operatorSource?: string;
   observations: string;
+  address: string;
+  hours: string;
+  admission: string;
+  arrival: string;
   extraFaq?: { question: string; answer: string };
   photoSource?: string;
   trailhead?: string;
@@ -35,7 +39,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "extraFaq": {
       "question": "¿Dónde conviene terminar una primera caminata?",
       "answer": "El tramo bajo muestra el cauce y el bosque. Si tu objetivo son los saltos altos, prepará esa salida por separado con un guía local."
-    }
+    },
+    "address": "Acceso a la reserva, Villa Elena",
+    "hours": "Caminá de día y dejá tiempo para volver antes de que el fondo de la quebrada quede en sombra.",
+    "admission": "Consultá en el acceso las condiciones de ingreso y el costo de una salida guiada hacia los saltos altos.",
+    "arrival": "El tramo bajo sirve de primera toma de contacto con el arroyo. Si seguís aguas arriba, organizá el regreso con el guía antes de salir."
   },
   {
     "slug": "cascada-esmeralda",
@@ -53,7 +61,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "extraFaq": {
       "question": "¿Se ve la olla sin acercarse al borde?",
       "answer": "Sí. Elegí un punto firme del sendero desde el que se vean juntos la caída y el agua, sin bajar a las losas mojadas."
-    }
+    },
+    "address": "Quebrada de Villa Elena, Cortaderas",
+    "hours": "Hacé la ida por la mañana, cuando tenés margen para volver por el mismo sendero.",
+    "admission": "Consultá las condiciones de ingreso en el acceso a la quebrada.",
+    "arrival": "La visita se organiza desde el acceso de Villa Elena. La poza es la referencia para dar la vuelta sin añadir el ascenso al Salto Grande."
   },
   {
     "slug": "salto-grande-cortaderas",
@@ -71,7 +83,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "extraFaq": {
       "question": "¿Puedo usar el mismo plan que para la Cascada Esmeralda?",
       "answer": "Organizá el Salto Grande como una salida larga con guía. Reservá luz para la vuelta y elegí el salto corto para un paseo más breve."
-    }
+    },
+    "address": "Tramo alto de la Quebrada de Villa Elena",
+    "hours": "Acordá una salida temprana con el guía y reservá luz para el descenso.",
+    "admission": "Consultá el importe de la excursión guiada y qué incluye antes de reservar.",
+    "arrival": "Es una salida de sierra con ascenso. Organizá el transporte al punto de encuentro y el regreso como parte de la misma jornada."
   },
   {
     "slug": "capilla-villa-elena",
@@ -91,7 +107,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "extraFaq": {
       "question": "¿Cuándo abre para ver el interior?",
       "answer": "La pastoral anuncia apertura los fines de semana y feriados, de 8:00 a 20:00 en verano y de 9:00 a 19:00 en invierno. Consultá el enlace de la diócesis para celebraciones."
-    }
+    },
+    "address": "Loma de la capilla, Villa Elena",
+    "hours": "Fines de semana y feriados: 8:00 a 20:00 en verano y 9:00 a 19:00 en invierno, según la pastoral.",
+    "admission": "Consultá a la pastoral para visitas en grupo o celebraciones.",
+    "arrival": "La última parte del paseo sube a la loma. Desde la explanada se abre la vista hacia el valle."
   },
   {
     "slug": "balneario-municipal-cortaderas",
@@ -106,7 +126,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "angle": "Buscá un claro para encuadrar la línea de la sierra por encima de la arboleda.",
     "tip": "Preguntá al municipio por la temporada de servicios si vas fuera del verano.",
     "operator": "Municipalidad de Cortaderas",
-    "observations": "La vista de la sierra sobre la arboleda permite reconocer el cambio entre el casco de Cortaderas y los accesos a la montaña. Es una parada útil entre trayectos por la RP 1."
+    "observations": "La vista de la sierra sobre la arboleda permite reconocer el cambio entre el casco de Cortaderas y los accesos a la montaña. Es una parada útil entre trayectos por la RP 1.",
+    "address": "Camping municipal, Cortaderas",
+    "hours": "Consultá el horario de ingreso diurno o de recepción del camping antes de salir.",
+    "admission": "Preguntá al municipio por separado por el uso diurno y por noche de acampe.",
+    "arrival": "Para hacer picnic, usá el ingreso al camping municipal del casco. El acceso asfaltado al dique corresponde a otra parada."
   },
   {
     "slug": "balneario-el-talar",
@@ -120,7 +144,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "Ubicá primero el área de mesas y después recorré la orilla desde el predio. Para una excursión larga, preguntá por las salidas guiadas.",
     "angle": "Probá un plano abierto que reúna el arroyo, la sombra de los árboles y el pie de sierra.",
     "tip": "Si viajás con chicos, elegí el sector de pileta según su profundidad.",
-    "observations": "El arroyo, las piletas y los espacios de picnic cumplen funciones distintas. Recorré primero el predio: la ribera da una escala del arroyo antes de pensar en un ascenso por la quebrada."
+    "observations": "El arroyo, las piletas y los espacios de picnic cumplen funciones distintas. Recorré primero el predio: la ribera da una escala del arroyo antes de pensar en un ascenso por la quebrada.",
+    "address": "Complejo El Talar, Los Molles",
+    "hours": "Confirmá con el complejo la recepción y la disponibilidad de piletas antes de salir.",
+    "admission": "Consultá el valor de la visita diurna o el acampe según el plan del grupo.",
+    "arrival": "Al llegar, ubicá primero el área de mesas. Si el grupo se divide, acordá un punto de encuentro dentro del predio."
   },
   {
     "slug": "cascada-del-aguilucho",
@@ -134,7 +162,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "El recorrido asciende por el cauce y sectores de piedra. Reservá media jornada y seguí al guía en los cruces.",
     "angle": "Encuadrá el contraste de la pared y el agua desde un apoyo seco indicado por el guía.",
     "tip": "Si querés una parada fácil, quedate en El Talar.",
-    "observations": "La pared encajona el salto en el tramo alto del arroyo. Mirá cómo alternan los tramos de roca desnuda con la sombra de la quebrada en el recorrido de ida."
+    "observations": "La pared encajona el salto en el tramo alto del arroyo. Mirá cómo alternan los tramos de roca desnuda con la sombra de la quebrada en el recorrido de ida.",
+    "address": "Quebrada del Aguilucho, Los Molles",
+    "hours": "Elegí una salida de mañana y reservá media jornada para el circuito.",
+    "admission": "Consultá el costo de la salida con el guía local.",
+    "arrival": "Entrá por El Talar. El tramo serrano sigue el cauce y requiere atención al cruzar de una orilla a otra."
   },
   {
     "slug": "aguada-del-bosque",
@@ -148,7 +180,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "Remontá la sierra con un guía local y visitá los morteros desde el espacio indicado durante el recorrido.",
     "angle": "Para mostrar el paisaje de altura, incluí un tabaquillo en el primer plano sin salir del sendero.",
     "tip": "No toques los morteros ni retires piedras del sitio.",
-    "observations": "Los morteros son el detalle cultural del recorrido. Miralos desde el punto indicado por el guía y compará su ubicación con la vegetación de altura que rodea el cauce."
+    "observations": "Los morteros son el detalle cultural del recorrido. Miralos desde el punto indicado por el guía y compará su ubicación con la vegetación de altura que rodea el cauce.",
+    "address": "Arroyo alto de Los Molles, por El Talar",
+    "hours": "Acordá la hora de salida con el guía y planificá la vuelta de día.",
+    "admission": "Pedí el precio de la excursión al guía al coordinar el acceso.",
+    "arrival": "El punto de partida se resuelve en El Talar. Llevá el agua que vas a usar en el ascenso."
   },
   {
     "slug": "los-siete-saltos",
@@ -162,7 +198,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "El ascenso continúa por la Cuesta de la Hoyada. Organizá el regreso con margen de luz y elegí una salida guiada.",
     "angle": "Desde un punto firme del sendero, buscá un plano que muestre varios niveles del cauce.",
     "tip": "Llevá agua para toda la salida y calzado con buena adherencia.",
-    "observations": "La pendiente reparte la caída en escalones. Desde un apoyo firme, mirá cómo el agua reaparece en distintos niveles, especialmente después de una época de mayor caudal."
+    "observations": "La pendiente reparte la caída en escalones. Desde un apoyo firme, mirá cómo el agua reaparece en distintos niveles, especialmente después de una época de mayor caudal.",
+    "address": "Cuesta de la Hoyada, Los Molles",
+    "hours": "Programá el ascenso por la mañana y reservá luz para desandar el camino.",
+    "admission": "Consultá si la salida guiada incluye el ingreso al predio de partida.",
+    "arrival": "La referencia para llegar en auto es El Talar. Los saltos se alcanzan a pie por la cuesta."
   },
   {
     "slug": "chorro-de-san-ignacio",
@@ -181,7 +221,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "extraFaq": {
       "question": "¿Cómo separo la caminata de la tarde de pileta?",
       "answer": "Acordá la vuelta al complejo antes de salir hacia el salto. Quienes prefieran quedarse pueden elegir las instalaciones del predio y reencontrarse en el acceso del sendero."
-    }
+    },
+    "address": "Complejo Turístico Municipal Chorro de San Ignacio, Villa Larca",
+    "hours": "El complejo recibe visitantes durante todo el año. Hacé el tramo a pie con luz de día.",
+    "admission": "Consultá al complejo las tarifas de ingreso y acampe vigentes.",
+    "arrival": "Desde la RP 1 tomá el desvío asfaltado al complejo. La caminata comienza dentro del predio, junto al cauce."
   },
   {
     "slug": "arroyo-pasos-malos",
@@ -195,7 +239,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "Empezá en el arroyo y recorré la orilla accesible. Reservá otra parte del día si vas hacia la Cascada Olvidada.",
     "angle": "Buscá una vista aguas arriba que muestre la forma de la quebrada.",
     "tip": "Si querés un paseo corto, quedate en el arroyo y almorzá antes de volver a Merlo.",
-    "observations": "El cauce y el perfil abrupto de la quebrada ayudan a entender el nombre del paraje: el relieve complicaba el paso de los primeros pobladores. La vista aguas arriba muestra mejor la estrechez del paso."
+    "observations": "El cauce y el perfil abrupto de la quebrada ayudan a entender el nombre del paraje: el relieve complicaba el paso de los primeros pobladores. La vista aguas arriba muestra mejor la estrechez del paso.",
+    "address": "Camino a Pasos Malos, Villa de Merlo",
+    "hours": "Elegí las horas de luz para caminar por la orilla y dejá la excursión larga para otra parte del día.",
+    "admission": "Consultá por separado el precio de una excursión guiada o de los servicios que contrates.",
+    "arrival": "Llegá por el camino pavimentado. Para una visita corta, fijá el punto de regreso en el tramo accesible junto al arroyo."
   },
   {
     "slug": "papagayos-san-luis",
@@ -210,7 +258,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "angle": "Fotografiá el palmar desde un espacio de parada habilitado, con la sierra detrás.",
     "tip": "Si solo tenés una tarde, elegí entre el arroyo y una visita a los talleres del pueblo.",
     "operator": "Municipalidad de Papagayos",
-    "observations": "El caranday aporta tanto al paisaje como a los oficios del pueblo. Compará la silueta de las palmeras contra la sierra con el uso de la fibra en las piezas de los talleres."
+    "observations": "El caranday aporta tanto al paisaje como a los oficios del pueblo. Compará la silueta de las palmeras contra la sierra con el uso de la fibra en las piezas de los talleres.",
+    "address": "Casco de Papagayos, sobre la RP 1",
+    "hours": "Recorré el casco de día y coordiná con cada taller su horario de atención.",
+    "admission": "La visita al casco se organiza por espacios. Consultá por separado las actividades guiadas y el camping.",
+    "arrival": "Desde el pueblo podés separar el paseo por el palmar y el centro de las excursiones que parten del balneario."
   },
   {
     "slug": "capilla-nuestra-senora-del-rosario",
@@ -224,7 +276,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "Mirala primero desde la plaza y después acercate al acceso para distinguir la escala del templo histórico.",
     "angle": "Desde la plaza, dejá espacio alrededor de la fachada para mostrar su relación con el centro fundacional.",
     "tip": "Si hay oficio religioso, visitá el exterior y retomá el interior cuando termine.",
-    "observations": "La plaza fundacional permite leer la capilla en su contexto: el templo histórico antecede al trazado de la villa. Desde lados distintos de la plaza, compará su escala con la de las construcciones posteriores."
+    "observations": "La plaza fundacional permite leer la capilla en su contexto: el templo histórico antecede al trazado de la villa. Desde lados distintos de la plaza, compará su escala con la de las construcciones posteriores.",
+    "address": "Plaza Marqués de Sobremonte, Villa de Merlo",
+    "hours": "La fachada se ve desde la plaza durante el día. Consultá los horarios de culto para entrar.",
+    "admission": "La visita exterior se hace desde la plaza pública.",
+    "arrival": "Entrá a pie desde el casco histórico. La plaza es el mejor punto para reunirse antes de recorrer el entorno de la capilla."
   },
   {
     "slug": "biblioteca-popular-leopoldo-lugones",
@@ -239,7 +295,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "angle": "Enmarcá la fachada rosada entre la vegetación que rodea la casa.",
     "tip": "Es un buen complemento para una visita a El Viejo Molino.",
     "operator": "Biblioteca Popular Leopoldo Lugones",
-    "observations": "La casita rosada conserva una combinación de adobe, cañas y madera de algarrobo. Mirá el encuentro entre los muros y la cubierta para reconocer los materiales de la construcción tradicional."
+    "observations": "La casita rosada conserva una combinación de adobe, cañas y madera de algarrobo. Mirá el encuentro entre los muros y la cubierta para reconocer los materiales de la construcción tradicional.",
+    "address": "Barrio Piedra Blanca, Villa de Merlo",
+    "hours": "Consultá la cartelera de la biblioteca para elegir una franja de atención.",
+    "admission": "Consultá con la biblioteca las condiciones de acceso a actividades o consultas de sala.",
+    "arrival": "Buscá la casita rosada cerca del arroyo Piedra Blanca y dejá tiempo para mirar su exterior."
   },
   {
     "slug": "parque-recreativo-merlo",
@@ -253,7 +313,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "Empezá por la zona de juegos y seguí los caminos asfaltados hasta la arboleda y las canchas.",
     "angle": "En las réplicas de dinosaurios, dejá espacio para encuadrarlas enteras junto con los árboles.",
     "tip": "El ingreso al parque es gratuito. Los vehículos motorizados y las mascotas quedan fuera del predio.",
-    "observations": "El puente de piedra sirve de referencia al llegar. Desde allí, los senderos separan el paseo por la arboleda de las canchas y los juegos; las réplicas de dinosaurios son una buena parada para chicos."
+    "observations": "El puente de piedra sirve de referencia al llegar. Desde allí, los senderos separan el paseo por la arboleda de las canchas y los juegos; las réplicas de dinosaurios son una buena parada para chicos.",
+    "address": "Avenida del Libertador San Martín, Barranca Colorada, Villa de Merlo",
+    "hours": "El parte provincial del 25 de febrero de 2026 indica 8:00 a 23:00 todos los días para el parque. El natatorio tiene horario propio.",
+    "admission": "La entrada al parque es gratuita. El natatorio se cobra por separado.",
+    "arrival": "El ingreso peatonal se reconoce por el puente de piedra. Elegí el sendero hacia los juegos o hacia las canchas según el grupo."
   },
   {
     "slug": "reserva-el-viejo-molino",
@@ -273,7 +337,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "extraFaq": {
       "question": "¿Quién organiza las visitas interpretativas?",
       "answer": "La Municipalidad de Villa de Merlo programa recorridos interpretativos gratuitos. Consultá su agenda para elegir la fecha."
-    }
+    },
+    "address": "Piedra Blanca Arriba, Villa de Merlo",
+    "hours": "Para una visita interpretativa, elegí una salida en la agenda de la Municipalidad de Villa de Merlo.",
+    "admission": "Las visitas interpretativas anunciadas por el municipio son gratuitas.",
+    "arrival": "Desde la entrada de la reserva, seguí los senderos entre el bosque, los restos del molino y la orilla habilitada."
   },
   {
     "slug": "el-azud-piedra-blanca",
@@ -287,7 +355,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "Caminá primero por la orilla habilitada. Para alargar el paseo, seguí el sendero del bosque de molles hacia Pasos Malos.",
     "angle": "Desde tierra firme, buscá los reflejos de la vegetación en el agua a primera hora.",
     "tip": "Si hacés el tramo hacia Pasos Malos, resolvé el regreso antes de salir.",
-    "observations": "La acequia y el espejo de agua cuentan cómo se repartía el agua para riego. Identificá la orilla de la laguna antes de tomar el sendero por el bosque hacia Pasos Malos."
+    "observations": "La acequia y el espejo de agua cuentan cómo se repartía el agua para riego. Identificá la orilla de la laguna antes de tomar el sendero por el bosque hacia Pasos Malos.",
+    "address": "Piedra Blanca Arriba, Villa de Merlo",
+    "hours": "Empezá de día. Si continuás a Pasos Malos, calculá la vuelta antes de dejar la orilla.",
+    "admission": "Consultá las condiciones de acceso al predio por el itinerario que vayas a recorrer.",
+    "arrival": "La laguna y el punto final hacia Pasos Malos corresponden a dos extremos del paseo. Organizá la recogida si planeás cruzar de uno a otro."
   },
   {
     "slug": "casa-del-poeta-antonio-esteban-aguero",
@@ -301,7 +373,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "Empezá por los ambientes de la casa y seguí con la exposición del centro cultural. Buscá la relación entre el poeta y el nombre Piscu Yaco.",
     "angle": "Desde la calle, encuadrá la transición entre la casa histórica y el volumen moderno.",
     "tip": "Consultá el programa cultural si querés combinar el museo con una actividad del auditorio.",
-    "observations": "La vivienda natal fue declarada Patrimonio Cultural provincial en 1992. La fachada de la casa y el centro cultural contiguo permiten distinguir el espacio doméstico del lugar que hoy presenta exposiciones."
+    "observations": "La vivienda natal fue declarada Patrimonio Cultural provincial en 1992. La fachada de la casa y el centro cultural contiguo permiten distinguir el espacio doméstico del lugar que hoy presenta exposiciones.",
+    "address": "Poeta Agüero 380, Villa de Merlo",
+    "hours": "La casa, las visitas guiadas y el auditorio siguen la agenda del centro cultural.",
+    "admission": "Las visitas guiadas anunciadas por Cultura de San Luis son gratuitas.",
+    "arrival": "Desde la plaza fundacional llegás a pie. La casa histórica y el espacio de exposiciones forman la misma visita."
   },
   {
     "slug": "mirador-del-tala-caido",
@@ -315,7 +391,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "Primero mirá hacia la ciudad bajo el letrero y después seguí el horizonte hasta la llanura del valle.",
     "angle": "Incluí el nombre de Villa de Merlo en un plano amplio desde el área de parada.",
     "tip": "Elegí el espacio de estacionamiento y evitá detenerte en las curvas del camino.",
-    "observations": "Usá el letrero de Villa de Merlo para orientar el primer plano. Después seguí la transición visual desde las casas hasta la llanura del Conlara."
+    "observations": "Usá el letrero de Villa de Merlo para orientar el primer plano. Después seguí la transición visual desde las casas hasta la llanura del Conlara.",
+    "address": "Ruta 5, camino al Filo Serrano, Villa de Merlo",
+    "hours": "Elegí una franja de luz con visibilidad del valle para hacer la parada.",
+    "admission": "Llegás al punto panorámico desde el camino serrano. Consultá aparte por actividades o servicios que contrates.",
+    "arrival": "Entrá al espacio señalizado junto al cartel de Villa de Merlo y volvé a la ruta por el mismo acceso."
   },
   {
     "slug": "mirador-del-penon-colorado",
@@ -329,7 +409,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "Desde el sendero, rodeá el bosque hasta el monolito y usalo como referencia para distinguir el cauce del valle lejano.",
     "angle": "Enmarcá la vista con las copas de los árboles, desde el espacio de observación.",
     "tip": "Llevá calzado adherente y evitá los bordes de roca con el terreno mojado.",
-    "observations": "El monolito sirve para ubicar el punto de observación entre los árboles. Desde allí compará el valle amplio con el corte más estrecho del Arroyo del Tigre."
+    "observations": "El monolito sirve para ubicar el punto de observación entre los árboles. Desde allí compará el valle amplio con el corte más estrecho del Arroyo del Tigre.",
+    "address": "Sendero al Peñón Colorado, Villa de Merlo",
+    "hours": "Subí con luz de día y dejá margen para bajar antes de que oscurezca.",
+    "admission": "Consultá las condiciones del acceso que pienses utilizar.",
+    "arrival": "Ubicá primero el inicio del sendero. El monolito del punto panorámico sirve para identificar la llegada."
   },
   {
     "slug": "mirador-cabeza-del-indio",
@@ -343,7 +427,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "Buscá primero la silueta de roca que da nombre al lugar y después observá el valle desde el área de mirador habilitada.",
     "angle": "Usá un encuadre cerrado para resaltar el perfil rocoso sobre el bosque.",
     "tip": "Programá esta visita y la parada en el arroyo como dos destinos del mismo paseo.",
-    "observations": "La silueta de roca da nombre al lugar. En el predio, la torre y el comedor con troncos y cañas ofrecen dos puntos distintos para observar la relación con la ladera."
+    "observations": "La silueta de roca da nombre al lugar. En el predio, la torre y el comedor con troncos y cañas ofrecen dos puntos distintos para observar la relación con la ladera.",
+    "address": "Desvío hacia el mirador, camino a Pasos Malos, Villa de Merlo",
+    "hours": "Consultá los horarios del predio y del restaurante antes de subir por el desvío.",
+    "admission": "Consultá las condiciones de ingreso al mirador y el consumo por separado.",
+    "arrival": "Tomá el desvío de tierra cerca del final del asfalto a Pasos Malos. El mirador y el arroyo son paradas distintas."
   },
   {
     "slug": "mirador-de-la-amistad",
@@ -357,7 +445,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "Seguí el tramo de poco desnivel hasta el punto abierto. Girá desde la ladera hacia el valle para distinguir ambos relieves.",
     "angle": "Encuadrá el valle con vegetación serrana en primer plano.",
     "tip": "Elegí este paseo si preferís una caminata corta y con poco desnivel.",
-    "observations": "Aprovechá el tramo de poco desnivel para hacer una pausa en el punto abierto. Mirá primero el pie de sierra y después la extensión del valle hacia el oeste."
+    "observations": "Aprovechá el tramo de poco desnivel para hacer una pausa en el punto abierto. Mirá primero el pie de sierra y después la extensión del valle hacia el oeste.",
+    "address": "Acceso al Mirador de la Amistad, Villa de Merlo",
+    "hours": "Hacé el paseo de día para distinguir la ladera y el valle.",
+    "admission": "Consultá las condiciones de acceso si venís por un itinerario guiado.",
+    "arrival": "Llegá al acceso señalizado y seguí el tramo de poco desnivel al punto abierto."
   },
   {
     "slug": "mirador-del-sol",
@@ -371,7 +463,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "Recorré el borde habilitado y ubicá el centro de Merlo antes de seguir hacia el Filo.",
     "angle": "Probá una panorámica hacia el oeste para abarcar la llanura del Conlara.",
     "tip": "El mirador tiene acceso gratuito. Evitá subir por el camino de cornisa con niebla.",
-    "observations": "Desde el playón, la vista gana profundidad si ubicás primero las casas de Merlo y después el horizonte de la llanura. En días despejados se aprecia bien el cambio entre el faldeo y el valle."
+    "observations": "Desde el playón, la vista gana profundidad si ubicás primero las casas de Merlo y después el horizonte de la llanura. En días despejados se aprecia bien el cambio entre el faldeo y el valle.",
+    "address": "Ruta 5, faldeo occidental de los Comechingones, Villa de Merlo",
+    "hours": "Elegí horas con visibilidad del valle. Si hay niebla, posponé el ascenso por la cornisa.",
+    "admission": "El acceso al mirador es gratuito.",
+    "arrival": "El playón es la referencia al llegar. Podés mirar el valle sin seguir hacia el Filo."
   },
   {
     "slug": "mirador-de-los-condores",
@@ -385,7 +481,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "Desde el punto habilitado, mirá hacia los valles y consultá en el complejo por las actividades si pensás quedarte.",
     "angle": "Usá un plano amplio con el filo y el valle, dejando el teleobjetivo para las aves.",
     "tip": "Llevá abrigo cortaviento aunque haga calor en la ciudad.",
-    "observations": "En el Filo, observá cómo cambia la perspectiva al quedar por encima del faldeo. Antes de salir del área habilitada, fijate en el viento y en las condiciones de visibilidad."
+    "observations": "En el Filo, observá cómo cambia la perspectiva al quedar por encima del faldeo. Antes de salir del área habilitada, fijate en el viento y en las condiciones de visibilidad.",
+    "address": "Ruta 5, sector alto del Filo Serrano, Villa de Merlo",
+    "hours": "Consultá con el complejo el horario de sus actividades. Subí con luz y revisá las condiciones del camino alto.",
+    "admission": "Preguntá por las tarifas de las actividades que pensás hacer en el complejo.",
+    "arrival": "Tras el tramo asfaltado sigue un sector consolidado. Acordá la vuelta antes de sumar actividades en altura."
   },
   {
     "slug": "avenida-del-sol",
@@ -399,7 +499,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "Caminá hacia Avenida Dos Venados y hacé una pausa en el patio de la Galería del Sol o la feria si está abierta.",
     "angle": "Fotografiá el patio de la galería desde el espacio público para mostrar sus niveles y palmeras.",
     "tip": "Es una buena base para cenar al regreso de un paseo serrano.",
-    "observations": "El tramo que empieza en Presbítero Becerra enlaza la calle histórica con el paseo comercial. El patio con palmeras de la Galería del Sol es un buen contraste con el movimiento continuo de la avenida."
+    "observations": "El tramo que empieza en Presbítero Becerra enlaza la calle histórica con el paseo comercial. El patio con palmeras de la Galería del Sol es un buen contraste con el movimiento continuo de la avenida.",
+    "address": "Desde Presbítero Becerra hasta avenida Dos Venados, Villa de Merlo",
+    "hours": "Elegí la franja según el paseo: tarde para galerías, tarde-noche si vas a cenar.",
+    "admission": "Caminar por la avenida es gratuito. Las compras y consumos se abonan en cada local.",
+    "arrival": "Entrá a pie desde el casco histórico. Galerías y patios permiten interrumpir el paseo sin alejarse del eje principal."
   },
   {
     "slug": "reserva-natural-mogote-bayo",
@@ -418,7 +522,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "extraFaq": {
       "question": "¿Puedo seguir por cualquier sendero desde la recepción?",
       "answer": "Empezá en la zona de uso público. Para el área de uso intermedio, coordiná el recorrido con un guía habilitado por la reserva."
-    }
+    },
+    "address": "Circuito serrano de Rincón del Este, Villa de Merlo",
+    "hours": "Empezá por la recepción y preguntá por las salidas guiadas antes de entrar en la zona intermedia.",
+    "admission": "Consultá en recepción las condiciones de ingreso y el costo del recorrido con guía.",
+    "arrival": "Tomá el circuito serrano hasta la recepción. Allí se separan el sendero de uso público y los recorridos con guía."
   },
   {
     "slug": "museo-inti",
@@ -433,7 +541,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "angle": "Consultá antes de fotografiar piezas de cerca y evitá usar flash.",
     "tip": "Coordiná una visita guiada para conocer el contexto de las piezas.",
     "operator": "Museo Inti, colección de Daniel Muñoz",
-    "observations": "Poné en relación las fotografías de arte rupestre con los objetos de palma caranday y los textiles. La visita guiada añade contexto a piezas que proceden de épocas y lugares distintos."
+    "observations": "Poné en relación las fotografías de arte rupestre con los objetos de palma caranday y los textiles. La visita guiada añade contexto a piezas que proceden de épocas y lugares distintos.",
+    "address": "Casco de Villa Larca",
+    "hours": "Acordá con el museo el horario de visita guiada antes de viajar.",
+    "admission": "Consultá directamente al museo por el valor de la visita.",
+    "arrival": "Desde la RP 1 entrá a Villa Larca. Combiná el museo con la iglesia del casco en un mismo paseo."
   },
   {
     "slug": "bebedero-historico",
@@ -447,7 +559,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "Leé la cartelería del bebedero y seguí el paseo del agua hacia el grifo histórico si tenés tiempo.",
     "angle": "Tomá un plano entero del bebedero que incluya su cartel interpretativo.",
     "tip": "Combiná esta parada corta con la Casa de Doroteo Olmedo.",
-    "observations": "La cartelería de 1938 permite entender los dos usos que compartía el punto de agua: llenar baldes para las casas y dar de beber a los animales de trabajo."
+    "observations": "La cartelería de 1938 permite entender los dos usos que compartía el punto de agua: llenar baldes para las casas y dar de beber a los animales de trabajo.",
+    "address": "Casco histórico de Los Molles",
+    "hours": "La cartelería exterior se lee mejor con luz de día.",
+    "admission": "La parada se realiza desde el paseo histórico exterior.",
+    "arrival": "Llegá al casco desde la RP 1. Incluí el bebedero en el recorrido a pie por los puntos vinculados con el agua."
   },
   {
     "slug": "casa-de-doroteo-olmedo",
@@ -462,7 +578,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "angle": "Desde la calle, encuadrá el frente completo para observar la escala de la antigua casa cívica.",
     "tip": "La institución informa visitas gratuitas. Coordiná el acceso antes de viajar.",
     "operator": "Casa de la Historia Doroteo Olmedo",
-    "observations": "La vivienda alojó oficinas públicas cuando Los Molles y Carpintería compartían jurisdicción. Durante la visita, preguntá cómo se combinaban las tareas municipales con la vida familiar."
+    "observations": "La vivienda alojó oficinas públicas cuando Los Molles y Carpintería compartían jurisdicción. Durante la visita, preguntá cómo se combinaban las tareas municipales con la vida familiar.",
+    "address": "Calle Doroteo Olmedo, Los Molles",
+    "hours": "Coordiná el acceso a la casa antes de salir.",
+    "admission": "La ficha turística indica visitas gratuitas.",
+    "arrival": "Llegá por la calle Doroteo Olmedo. Reservá tiempo para leer la historia de las oficinas que funcionaron en la casa."
   },
   {
     "slug": "sagrado-corazon-los-molles",
@@ -476,7 +596,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "Acercate primero a la placa multilingüe y después retrocedé para mirar el manto y la figura completa.",
     "angle": "Incluí la sierra de fondo desde un espacio peatonal y mantené libre la vereda.",
     "tip": "La ubicación frente a turismo permite combinar la parada con una consulta por los paseos serranos.",
-    "observations": "La placa en tres idiomas aporta un detalle que se pierde desde la ruta. Mirá primero la inscripción y luego la figura completa desde un espacio peatonal."
+    "observations": "La placa en tres idiomas aporta un detalle que se pierde desde la ruta. Mirá primero la inscripción y luego la figura completa desde un espacio peatonal.",
+    "address": "Avenida 25 de Mayo, frente a la oficina de turismo, Los Molles",
+    "hours": "Hacé la parada de día para leer la inscripción y ver la sierra detrás del monumento.",
+    "admission": "El monumento se contempla desde el espacio peatonal.",
+    "arrival": "Usá la oficina de turismo como referencia y acercate por la vereda."
   },
   {
     "slug": "museo-y-centro-cultural-de-carpinteria",
@@ -490,7 +614,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "walk": "Dedicá la primera parte de la visita a las salas históricas y después recorré la exposición temporal.",
     "angle": "Desde la calle, fotografiá el museo con la vegetación del entorno del arroyo Carmona.",
     "tip": "La ficha turística indica entrada gratuita. Consultá qué exposición está en cartel.",
-    "observations": "Compará las formas constructivas locales del edificio con la organización de las salas contemporáneas. La exposición permanente permite relacionar los primeros pobladores con la historia minera."
+    "observations": "Compará las formas constructivas locales del edificio con la organización de las salas contemporáneas. La exposición permanente permite relacionar los primeros pobladores con la historia minera.",
+    "address": "Augusto Arias, cerca de avenida Los Mandarinos, Carpintería",
+    "hours": "Consultá la cartelera del museo para conocer la exposición temporal y su horario.",
+    "admission": "La ficha turística indica entrada gratuita.",
+    "arrival": "Caminá desde el centro hacia calle Augusto Arias. El paseo se puede combinar con la plaza Manuel Zalazar."
   },
   {
     "slug": "monasterio-de-belen",
@@ -505,7 +633,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "angle": "Fotografiá el pórtico o el paisaje exterior solo donde se permita.",
     "tip": "Mantené el silencio y respetá los sectores de clausura.",
     "operator": "Monjas de Belén",
-    "observations": "La distribución distingue los espacios de hospitalidad de las casas de clausura. Desde el atrio autorizado se entiende por qué el silencio forma parte de la visita."
+    "observations": "La distribución distingue los espacios de hospitalidad de las casas de clausura. Desde el atrio autorizado se entiende por qué el silencio forma parte de la visita.",
+    "address": "Avenida Los Mandarinos al 4000, camino a Cerro de Oro",
+    "hours": "Avisá antes de ir y seguí el horario de acogida que indique la comunidad.",
+    "admission": "Consultá a la comunidad para visitas de grupo o para la hospedería.",
+    "arrival": "El camino incluye un tramo de tierra. El pórtico marca el acceso del visitante y el atrio separa las áreas de acogida."
   },
   {
     "slug": "balneario-y-camping-municipal-de-papagayos",
@@ -520,7 +652,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "angle": "Tomá una vista que reúna las palmeras con la falda de la sierra desde el predio.",
     "tip": "Consultá la temporada de pileta y las condiciones de acampe al municipio.",
     "operator": "Municipalidad de Papagayos",
-    "observations": "Los asadores y las palmeras ayudan a situar el paseo corto dentro del predio. Para remontar el arroyo, usá el mismo balneario como punto de encuentro con un guía."
+    "observations": "Los asadores y las palmeras ayudan a situar el paseo corto dentro del predio. Para remontar el arroyo, usá el mismo balneario como punto de encuentro con un guía.",
+    "address": "Los Aguaribayes y Ruta Provincial 1, Papagayos",
+    "hours": "Consultá la temporada de pileta y el horario de ingreso con el municipio.",
+    "admission": "Consultá por separado las tarifas de visita diurna y acampe.",
+    "arrival": "El balneario funciona como base para picnic y como punto de salida de excursiones aguas arriba."
   },
   {
     "slug": "laguna-de-cristal",
@@ -538,7 +674,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "extraFaq": {
       "question": "¿Qué ramal lleva a la Laguna de Cristal?",
       "answer": "En la confluencia del arroyo Papagayos, la Laguna de Cristal queda por el brazo sur. El brazo norte conduce a la Cascada Escondida."
-    }
+    },
+    "address": "Brazo sur del arroyo Papagayos, por el balneario municipal",
+    "hours": "Coordiná la excursión con guía y reservá tiempo para volver por el cauce con luz.",
+    "admission": "Consultá el precio de la salida guiada desde el balneario.",
+    "arrival": "Usá el balneario como punto de encuentro. Después de la confluencia, el recorrido sigue por el brazo sur."
   },
   {
     "slug": "la-cueva-de-los-duendes",
@@ -556,7 +696,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "extraFaq": {
       "question": "¿Puedo pasar la tranquera por mi cuenta?",
       "answer": "El acceso se hace con un guía o baqueano habilitado. Encontrate con él en el balneario y seguí sus indicaciones en la tranquera."
-    }
+    },
+    "address": "Sierra de los Comechingones, por el balneario municipal de Papagayos",
+    "hours": "Acordá la hora con un guía habilitado y elegí un horario de luz para el regreso.",
+    "admission": "Consultá el costo de la caminata con el guía.",
+    "arrival": "El grupo se reúne en el balneario. El paso por la tranquera y la huella serrana se hace con el guía."
   },
   {
     "slug": "plaza-manuel-zalazar",
@@ -575,7 +719,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "extraFaq": {
       "question": "¿Dónde conviene encontrarse si el grupo se separa?",
       "answer": "Usá la Casita de Cuentos como punto de encuentro dentro de la plaza. La capilla queda al cruzar San Martín."
-    }
+    },
+    "address": "San Martín, Coronel Pringles, Manuel Zalazar y Belgrano, Carpintería",
+    "hours": "Recorré la plaza de día y consultá la programación municipal para las fiestas.",
+    "admission": "El paseo por la plaza es gratuito. Los programas de eventos se consultan por separado.",
+    "arrival": "Llegá a pie por San Martín si venís de la capilla. La Casita de Cuentos sirve como punto de encuentro."
   },
   {
     "slug": "plaza-san-martin-los-molles",
@@ -594,7 +742,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "extraFaq": {
       "question": "¿La biblioteca queda en otro edificio del pueblo?",
       "answer": "Funciona dentro de la plaza, en el antiguo tanque de Obras Sanitarias. Para actividades o acceso interior, mirá la cartelera del edificio."
-    }
+    },
+    "address": "Pringles, Belgrano, avenida 25 de Mayo y Simeón Chirino, Los Molles",
+    "hours": "La plaza se puede recorrer de día. Para entrar a la biblioteca, consultá su cartelera.",
+    "admission": "El paseo por la plaza es gratuito.",
+    "arrival": "Entrá al casco por avenida 25 de Mayo. Simeón Chirino conecta la plaza con el taller Inalen."
   },
   {
     "slug": "inalen-los-molles",
@@ -613,7 +765,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "extraFaq": {
       "question": "¿La demostración y la compra de productos requieren el mismo tiempo?",
       "answer": "Si querés ver la elaboración, acordá la visita guiada con el taller. Para una parada más breve, consultá por el horario del local."
-    }
+    },
+    "address": "Simeón Chirino s/n, unos 200 m al norte de la plaza San Martín, Los Molles",
+    "hours": "Acordá directamente la hora de visita con la jabonería.",
+    "admission": "Consultá el valor de la demostración y el precio de los productos por separado.",
+    "arrival": "Desde la plaza, seguí a pie por Simeón Chirino hacia el norte."
   },
   {
     "slug": "iglesia-la-merced-villa-larca",
@@ -632,7 +788,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "extraFaq": {
       "question": "¿Qué conserva la iglesia del edificio anterior?",
       "answer": "En el templo actual se conservan la imagen de la Virgen de La Merced y algunas campanas del templo viejo."
-    }
+    },
+    "address": "Frente a la plaza del pueblo, Villa Larca",
+    "hours": "Consultá a la Pastoral de la Costa para entrar o asistir al culto. La fachada se ve desde la plaza.",
+    "admission": "El recorrido exterior se hace desde la plaza pública.",
+    "arrival": "Llegá al casco desde la RP 1. Para seguir al Chorro de San Ignacio, volvé a la ruta y tomá el desvío al sur."
   },
   {
     "slug": "capilla-san-pedro-papagayos",
@@ -652,7 +812,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "extraFaq": {
       "question": "¿En qué fecha pasa la procesión por el casco?",
       "answer": "La fiesta patronal es el 29 de junio. La parroquia anuncia el programa de la celebración y el horario de la procesión."
-    }
+    },
+    "address": "Calle 29 de Junio, frente a la plaza central, Papagayos",
+    "hours": "Consultá el horario de culto con la pastoral local. La fiesta patronal se celebra el 29 de junio.",
+    "admission": "La fachada se observa desde el espacio público de la plaza.",
+    "arrival": "Buscá la iglesia sobre calle 29 de Junio. Desde la plaza se ve el campanario lateral completo."
   },
   {
     "slug": "cascada-escondida-papagayos",
@@ -671,7 +835,11 @@ export const nearbyGuides: NearbyGuide[] = [
     "extraFaq": {
       "question": "¿A qué lugar tengo que navegar para encontrar al guía?",
       "answer": "Usá el enlace al inicio del sendero para llegar al balneario municipal. La búsqueda de la Cascada Escondida identifica la caída, a la que se llega a pie por el brazo norte."
-    }
+    },
+    "address": "Brazo norte del arroyo Papagayos, por el balneario municipal",
+    "hours": "Acordá con el guía una salida de día y confirmá el estado del arroyo antes de caminar.",
+    "admission": "Consultá cuánto cuesta la excursión guiada antes de salir del balneario.",
+    "arrival": "La navegación en auto termina en el balneario. La cascada queda al final de la senda del brazo norte."
   }
 ];
 
