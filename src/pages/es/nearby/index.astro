@@ -1,0 +1,25 @@
+---
+import SubpageLayout from '../../../layouts/SubpageLayout.astro';
+import { nearbyGuides } from '../../../lib/nearby';
+
+const guides = nearbyGuides.map((guide) => ({
+  href: `/es/nearby/${guide.slug}`,
+  title: guide.name,
+  text: `${guide.locality} · ${guide.kind}. ${guide.about}`,
+}));
+---
+
+<SubpageLayout
+  slug="nearby"
+  title="Lugares cerca del Dique Piscu Yaco | Costa de los Comechingones"
+  description="Descubrí balnearios, cascadas y capillas cerca del Dique Piscu Yaco, con fotos y mapas propios para preparar tu recorrido por la RP 1."
+  crumb="Alrededores"
+  intro="Desde el dique, la Ruta Provincial 1 conecta Villa Elena, Los Molles, Villa Larca y Papagayos. Elegí una parada de agua, una caminata serrana o una visita corta al pueblo."
+  sections={[
+    { heading: 'Al norte del dique', body: 'En Villa Elena podés combinar la capilla con el acceso de la reserva. En Los Molles, El Talar funciona como base de picnic y punto de encuentro para las excursiones a la sierra.' },
+    { heading: 'Villa de Merlo y Piedra Blanca', body: 'En el centro, enlazá la capilla del Rosario, la casa del poeta y la Avenida del Sol. Por Piedra Blanca, reservá un paseo para El Viejo Molino y El Azud. Los miradores del Filo quedan sobre el camino serrano de la Ruta 5.' },
+    { heading: 'Al sur del dique', body: 'Reservá una parada para caminar al Chorro de San Ignacio desde el complejo de Villa Larca. Seguí hacia Papagayos si querés ver el palmar de caranday.' },
+  ]}
+  faq={[]}
+  related={guides}
+/>

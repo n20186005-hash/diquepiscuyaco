@@ -1,4 +1,5 @@
 ---
+import { nearbyLink } from '../../lib/nearby';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { translations, type Locale } from '../../i18n/translations';
 import { getSeo } from '../../lib/seo';
@@ -666,6 +667,7 @@ const transportSections = [
         <div class="reveal">
           <div style="display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
             {[
+              nearbyLink,
               { href: '/es/que-hacer-en-merlo-san-luis', title: 'Qué hacer en Merlo, San Luis', text: 'Actividades, atracciones y planes para tu visita a Villa de Merlo.' },
               { href: '/es/diques-en-san-luis', title: 'Diques en San Luis', text: 'Piscu Yaco y otros espejos de agua para disfrutar la naturaleza.' },
               { href: '/es/cortaderas-san-luis', title: 'Cortaderas, San Luis', text: 'El pueblo donde nace el dique: qué ver y cómo llegar.' },

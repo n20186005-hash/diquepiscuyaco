@@ -65,6 +65,7 @@ document.querySelectorAll<HTMLButtonElement>('.faq-question[data-faq]').forEach(
     const item = q.closest('.faq-item');
     if (!item) return;
     const expanded = item.classList.toggle('expanded');
+    q.setAttribute('aria-expanded', String(expanded));
     q.querySelector('.faq-icon')?.classList.toggle('rotated', expanded);
   });
 });

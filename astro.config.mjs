@@ -23,7 +23,7 @@ export default defineConfig({
       // Keep low-value legal pages out of the sitemap so indexing signals
       // stay concentrated on the guide content.
       filter: (page) =>
-        !['/privacy', '/terms', '/cookies'].includes(page),
+        !['/', '/privacy', '/terms', '/cookies'].includes(new URL(page).pathname.replace(/\/$/, '') || '/'),
       // NOTE: hreflang alternates are provided via HTML <link> tags in
       // BaseLayout (per-page, correct for both the 4-locale homepage and the
       // Spanish-only cluster pages). We deliberately do NOT use the sitemap

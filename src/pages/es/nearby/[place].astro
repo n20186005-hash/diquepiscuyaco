@@ -1,0 +1,40 @@
+---
+import SubpageLayout from '../../../layouts/SubpageLayout.astro';
+import { nearbyGuides, nearbyLink, placeMap } from '../../../lib/nearby';
+
+export function getStaticPaths() {
+  return nearbyGuides.map((guide) => ({ params: { place: guide.slug }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const map = placeMap(`${guide.name}, ${guide.locality}`);
+const related = [
+  nearbyLink,
+  ...nearbyGuides.filter((item) => item.locality === guide.locality && item.slug !== guide.slug)
+    .slice(0, 3)
+    .map((item) => ({ href: `/es/nearby/${item.slug}`, title: item.name, text: item.about })),
+];
+---
+
+<SubpageLayout
+  slug={`nearby/${guide.slug}`}
+  title={`${guide.name} | Cómo llegar y qué ver`}
+  description={`${guide.name}, ${guide.locality}. ${guide.about}`}
+  crumb={guide.name}
+  intro={guide.about}
+  place={{ name: guide.name, area: guide.locality, kind: guide.kind, map, source: guide.source, photo: guide.photo, operator: guide.operator }}
+  sections={[
+    { heading: 'Cómo llegar', body: guide.access },
+    { heading: 'Recorrido recomendado', body: `<ol><li>${guide.access}</li><li>${guide.walk}</li></ol>` },
+    { heading: 'Dónde sacar fotos', body: guide.angle },
+    { heading: 'Consejos para la visita', body: guide.tip },
+  ]}
+  faq={[
+    { question: `¿Cómo llego a ${guide.name}?`, answer: guide.access },
+    { question: '¿Qué recorrido conviene hacer?', answer: guide.walk },
+    { question: '¿Desde dónde saco fotos?', answer: guide.angle },
+    { question: '¿Qué debo tener en cuenta antes de ir?', answer: guide.tip },
+    { question: '¿Dónde consulto por horarios o entradas?', answer: 'Usá la ficha turística enlazada arriba para consultar las condiciones de visita antes de salir.' },
+  ]}
+  related={related}
+/>
