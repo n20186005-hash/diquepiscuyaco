@@ -1,0 +1,329 @@
+---
+import SubpageLayout from '../../layouts/SubpageLayout.astro';
+
+const description = "Elegí entre cinco rutas cerca del Dique Piscu Yaco y Villa de Merlo. Consultá el mapa, las paradas, los traslados y cuánto tiempo reservar.";
+const routes = [
+  {
+    "id": "patrimonio",
+    "title": "Patrimonio de Merlo",
+    "color": "#8c3546",
+    "mode": "1½–2½ h · A pie",
+    "summary": "De la plaza fundacional a la Casa del Poeta. Empezá por la mañana o cuando abra el museo.",
+    "stops": [
+      {
+        "name": "Plaza Marqués de Sobremonte",
+        "slug": null,
+        "visit": "20–30 min. Empezá en la plaza pública por la mañana. Rodeá la manzana para ubicar la capilla, la feria y el casco histórico."
+      },
+      {
+        "name": "Capilla Nuestra Señora del Rosario",
+        "slug": "capilla-nuestra-senora-del-rosario",
+        "visit": "15–25 min. Cruzá desde la plaza; están frente a frente. La fachada se ve desde el espacio público. Consultá los horarios de culto antes de entrar."
+      },
+      {
+        "name": "Casa del Poeta Antonio Esteban Agüero",
+        "slug": "casa-del-poeta-antonio-esteban-aguero",
+        "visit": "35–55 min. Caminá unas cuatro cuadras desde la plaza (5–10 min). Consultá la agenda del centro cultural antes de ir; las visitas guiadas anunciadas por Cultura de San Luis son gratuitas."
+      }
+    ],
+    "tip": "Si llegás temprano, hacé primero la plaza y dejá la visita a la casa para la franja que confirme el centro cultural.",
+    "source": "https://villademerlo.tur.ar/pagina/circuitos/"
+  },
+  {
+    "id": "naturaleza",
+    "title": "Bosque y arroyo en Villa Elena",
+    "color": "#2e674a",
+    "mode": "2½–3½ h desde Villa Elena · Auto y caminata",
+    "summary": "De la loma de la capilla al tramo bajo de la Quebrada de Villa Elena. Elegí una mañana con tiempo estable.",
+    "stops": [
+      {
+        "name": "Capilla de Villa Elena",
+        "slug": "capilla-villa-elena",
+        "visit": "15–25 min. Empezá por la explanada de la capilla para ver el valle del Conlara. La última parte sube por la loma; consultá a la pastoral si querés entrar."
+      },
+      {
+        "name": "Acceso de la Reserva Natural Quebrada de Villa Elena",
+        "slug": "quebrada-de-villa-elena",
+        "visit": "20–35 min. Desde la capilla, calculá 10–20 min en auto dentro de Villa Elena para llegar al acceso señalizado. El tramo final puede ser de tierra. Consultá allí la admisión y el estado del sendero bajo."
+      },
+      {
+        "name": "Dique Parrilla, dentro de la reserva",
+        "slug": null,
+        "visit": "15–25 min en el antiguo reservorio. El municipio calcula 30–40 min de caminata de ida por el sendero bajo. Dejá otro tanto para volver por el mismo camino y seguí las indicaciones del personal."
+      }
+    ],
+    "tip": "Si hay alerta de tormenta, crecida o cierre, quedate con el paseo de la capilla. Para Baños Romanos o Chorro Grande, organizá otra jornada con un guía autorizado, según exige el municipio.",
+    "source": "https://cortaderas.gob.ar/reserva-natural-quebrada-de-villa-elena/"
+  },
+  {
+    "id": "agua",
+    "title": "Agua y picnic en Cortaderas",
+    "color": "#176784",
+    "mode": "3–4½ h desde Cortaderas · Auto",
+    "summary": "Del casco de Cortaderas a la orilla del embalse. Reservá la mañana para el agua si hace calor.",
+    "stops": [
+      {
+        "name": "Capilla San José de Cortaderas",
+        "slug": null,
+        "visit": "15–25 min. Empezá en el casco de Cortaderas. Podés ver el exterior desde la calle; para entrar, consultá la cartelera de la pastoral."
+      },
+      {
+        "name": "Camping y Balneario Municipal de Cortaderas",
+        "slug": "balneario-municipal-cortaderas",
+        "visit": "30–60 min. Desde el casco, calculá 5–10 min en auto hasta el camping. Hacé una pausa en el predio y consultá al municipio por horario y tarifa diurna."
+      },
+      {
+        "name": "Dique Piscu Yaco",
+        "slug": "/es/",
+        "visit": "60–90 min. Volvé a la RP 1 y tomá el acceso señalizado al embalse (orientativamente 15–25 min desde el camping). Caminá por la orilla; si el baño está habilitado, usá la zona boyada y seguí las indicaciones del lugar. Consultá la disponibilidad local antes de contar con un alquiler."
+      }
+    ],
+    "tip": "Si cambia el tiempo o está cerrada la zona de baño, elegí un paseo por la costa habilitada o una pausa en el casco.",
+    "source": "https://cortaderas.gob.ar/dique-piscu-yaco/"
+  },
+  {
+    "id": "familia",
+    "title": "Merlo en familia",
+    "color": "#8a531c",
+    "mode": "2–3 h · A pie o con un traslado corto",
+    "summary": "Juegos en Barranca Colorada y una pausa en el centro. Podés acortar el paseo según el ritmo del grupo.",
+    "stops": [
+      {
+        "name": "Parque Recreativo de Merlo",
+        "slug": "parque-recreativo-merlo",
+        "visit": "45–75 min. Empezá por la mañana en el ingreso del puente de piedra. El parque tiene sectores pavimentados y juegos inclusivos. La entrada al parque es gratuita; el natatorio tiene condiciones propias."
+      },
+      {
+        "name": "Plaza Marqués de Sobremonte",
+        "slug": null,
+        "visit": "20–30 min. Desde el parque, calculá 15–25 min a pie como margen familiar, o tomá un remís hasta el casco. La plaza pública sirve para descansar y terminar temprano si hace falta."
+      },
+      {
+        "name": "Avenida del Sol",
+        "slug": "avenida-del-sol",
+        "visit": "30–45 min. Caminá desde la plaza hacia el tramo comercial (10–20 min según dónde pares) y elegí una merienda. La avenida es pública; cada comercio tiene sus horarios."
+      }
+    ],
+    "tip": "Para un paseo con cochecito o silla, priorizá los sectores pavimentados del parque. Consultá el acceso y el estado de las veredas antes de enlazar las tres paradas.",
+    "source": "https://visitarsanluis.com/localidad/villa-de-merlo/parque-recreativo"
+  },
+  {
+    "id": "pueblos",
+    "title": "Plazas y oficios en Carpintería y Los Molles",
+    "color": "#634886",
+    "mode": "3–4 h · Auto entre pueblos y paseos a pie",
+    "summary": "De Carpintería a Los Molles por la RP 1. Organizá la salida alrededor del horario del museo y del taller.",
+    "stops": [
+      {
+        "name": "Plaza Manuel Zalazar",
+        "slug": "plaza-manuel-zalazar",
+        "visit": "20–30 min. Empezá en el centro de Carpintería por la mañana. El paseo público permite ver la Casita de Cuentos, instalada en la antigua toma de agua."
+      },
+      {
+        "name": "Museo y Centro Cultural de Carpintería",
+        "slug": "museo-y-centro-cultural-de-carpinteria",
+        "visit": "35–55 min. Desde la plaza, caminá hasta Augusto Arias cerca de Los Mandarinos (dejá 10–20 min). La ficha turística indica ingreso gratuito; confirmá la apertura antes de salir."
+      },
+      {
+        "name": "Plaza General San Martín de Los Molles",
+        "slug": "plaza-san-martin-los-molles",
+        "visit": "20–30 min. Volvé a la RP 1 en auto hacia el sur y entrá por avenida 25 de Mayo (calculá 15–25 min desde el museo). La plaza es pública y el antiguo tanque alberga una biblioteca."
+      },
+      {
+        "name": "Jabonería Artesanal Inalen",
+        "slug": "inalen-los-molles",
+        "visit": "30–45 min si acordaste la visita. Desde la plaza, caminá unos 200 m hacia el norte por Simeón Chirino (3–5 min). Preguntá por el horario y el valor de la demostración directamente al taller."
+      }
+    ],
+    "tip": "Si el taller está cerrado, terminá el paseo en la plaza de Los Molles. Para regresar sin auto, acordá la recogida antes de salir de Carpintería.",
+    "source": "https://visitarsanluis.com/localidad/los-molles/inalen-fabrica-de-jabones-artesanales"
+  }
+];
+const faq = [
+  {
+    "question": "¿Qué ruta conviene si tengo solo medio día?",
+    "answer": "Elegí Cortaderas y el dique si querés agua y contás con auto. Si ya estás en Merlo y preferís caminar, hacé el circuito patrimonial. Los tiempos indicados empiezan en la primera parada."
+  },
+  {
+    "question": "¿Se puede visitar Piscu Yaco sin auto?",
+    "answer": "Sí, si confirmás ida y vuelta. La provincia ha anunciado servicios estacionales por la RP 1 con parada en el dique. Consultá en la terminal de Merlo el ramal, dónde te deja y cuándo pasa el último servicio. Para la quebrada, coordiná un remís de ida y vuelta."
+  },
+  {
+    "question": "¿Cuál es el recorrido más sencillo para ir con chicos?",
+    "answer": "Empezá por los juegos y sectores pavimentados del Parque Recreativo de Merlo. Podés seguir hacia la plaza y la Avenida del Sol según el ritmo del grupo. Si prefieren el dique, usen la zona boyada cuando esté habilitada."
+  },
+  {
+    "question": "¿Necesito guía para la Quebrada de Villa Elena?",
+    "answer": "El municipio describe el sendero bajo al Dique Parrilla como de dificultad baja. Confirmá su estado en el acceso. Para Baños Romanos y Chorro Grande se exige un guía autorizado."
+  }
+];
+
+const sources = [
+  { href: 'https://villademerlo.tur.ar/planifica-tu-viaje/', title: 'Turismo de Merlo · planificación y movilidad' },
+  { href: 'https://capillasdelacosta.com.ar/villa-elena/', title: 'Pastoral de la Costa · Capilla de Villa Elena' },
+  { href: 'https://capillasdelacosta.com.ar/cortaderas/', title: 'Pastoral de la Costa · Capilla San José' },
+  { href: 'https://visitarsanluis.com/localidad/cortaderas/camping-y-balneario-municipal-de-cortaderas', title: 'Visitar San Luis · Camping Municipal de Cortaderas' },
+  { href: 'https://visitarsanluis.com/localidad/carpinteria/museo-y-centro-cultural-de-carpinteria', title: 'Visitar San Luis · Museo de Carpintería' },
+  { href: 'https://agenciasanluis.com/2026/01/09/1134090-ya-funciona-el-servicio-turistico-entre-villa-de-merlo-y-el-chorro-de-san-ignacio/', title: 'Gobierno de San Luis · recorrido estacional por la RP 1' },
+  { href: 'https://blancapalomasrl.com.ar/transporte-interurbano', title: 'Blanca Paloma · transporte interurbano' },
+];
+const related = [
+  { href: '/es/circuito-sur-piscu-yaco/', title: 'Circuito Sur desde Merlo', text: 'Prolongá la salida en auto hacia Villa Larca.' },
+  { href: '/es/que-hacer-en-merlo-san-luis/', title: 'Qué hacer en Merlo', text: 'Más ideas para una estadía de dos o tres días.' },
+];
+---
+
+<SubpageLayout
+  slug="mapa-rutas-piscu-yaco"
+  title="Mapa del Dique Piscu Yaco y Merlo | 5 rutas en San Luis"
+  description={description}
+  crumb="Mapa de rutas"
+  intro="Elegí una ruta según el tiempo y cómo te movés. En Villa de Merlo podés recorrer el centro histórico o salir en familia. Hacia el sur, la RP 1 enlaza los talleres de Carpintería y Los Molles, el bosque de Villa Elena y el agua del Dique Piscu Yaco, en Cortaderas."
+  sections={[]}
+  faq={faq}
+  related={related}
+  analytics={false}
+>
+  <div slot="content" class="route-map">
+    <figure class="route-figure">
+      <img
+        src="/maps/piscu-yaco-rutas.svg"
+        alt="Esquema de la RP 1: desde Merlo hacia el sur por Carpintería y Los Molles, con desvíos a Villa Elena y a Cortaderas y el dique."
+        width="720"
+        height="690"
+        decoding="async"
+      />
+      <figcaption>Mapa esquemático, sin escala. Los números corresponden a las rutas del índice. Para llegar, seguí la señalización local.</figcaption>
+    </figure>
+
+    <nav aria-label="Índice de las cinco rutas" class="route-index">
+      <h2>Elegí una ruta</h2>
+      <ol>
+        {routes.map((route, index) => (
+          <li>
+            <a href={'#' + route.id}>
+              <span class="route-number" style={{ backgroundColor: route.color }}>{index + 1}</span>
+              <span><strong>{route.title}</strong><small>{route.mode}</small></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <p class="route-note">Los tiempos de traslado son orientativos. La duración de cada ruta incluye las paradas y el regreso a pie en la quebrada. Sumá la ida y vuelta desde tu alojamiento, las esperas del transporte y el almuerzo si corresponde.</p>
+
+    {routes.map((route, index) => (
+      <section class="route-detail" id={route.id} aria-labelledby={route.id + '-titulo'}>
+        <h2 id={route.id + '-titulo'}>{index + 1}. {route.title}</h2>
+        <p><strong>{route.mode}.</strong> {route.summary}</p>
+        <ol class="route-stops">
+          {route.stops.map((stop) => (
+            <li>
+              <h3>
+                {stop.slug
+                  ? <a href={stop.slug.startsWith('/') ? stop.slug : '/es/nearby/' + stop.slug + '/'}>{stop.name}</a>
+                  : stop.name}
+              </h3>
+              <p>{stop.visit}</p>
+            </li>
+          ))}
+        </ol>
+        <p>{route.tip}</p>
+        <p><a href={route.source} aria-label={'Información local para la ruta: ' + route.title}>Información local para preparar esta ruta</a></p>
+      </section>
+    ))}
+
+    <section class="route-detail" aria-labelledby="antes-de-salir">
+      <h2 id="antes-de-salir">Antes de salir</h2>
+      <ul>
+        <li><strong>Elegí el horario.</strong> En días calurosos, salí temprano a la quebrada o al dique. Si llueve, consultá la agenda cultural de Merlo o Carpintería. Revisá las <a href="https://www.smn.gob.ar/alertas">alertas del Servicio Meteorológico Nacional</a> antes de ir a un cauce serrano.</li>
+        <li><strong>Planeá el regreso.</strong> En auto, usá la RP 1 como eje. Si vas en colectivo, confirmá en la terminal el último servicio y el tramo a pie desde la parada. Acordá con anticipación la vuelta en remís si vas a Villa Elena.</li>
+        <li><strong>Confirmá la visita.</strong> Consultá a la Casa del Poeta y al museo antes de ir, y acordá el horario directamente con Inalen si querés ver una demostración.</li>
+        <li><strong>Guardá una copia sin conexión.</strong> Descargá el mapa y guardá los contactos del alojamiento y del transporte. Llevá agua y algo de efectivo para los comercios que reciban solo ese medio de pago. Si llegás desde otro país, revisá la <a href="https://www.argentina.gob.ar/migraciones/documentacion-para-ingresar-al-pais-como-turista">documentación según tu nacionalidad</a> y guardá los datos de tu seguro de viaje.</li>
+        <li><strong>Cuidá los lugares de visita.</strong> Respetá los horarios de culto, llevate tus residuos y seguí los senderos y accesos habilitados. En una emergencia, llamá al <a href="https://www.argentina.gob.ar/tema/emergencias">911</a>.</li>
+      </ul>
+      <p>Guía educativa independiente. El esquema y los tiempos sirven para planear la salida.</p>
+    </section>
+
+    <section class="route-detail route-sources" aria-labelledby="fuentes">
+      <h2 id="fuentes">Fuentes para consultar horarios y accesos</h2>
+      <ul>
+        {sources.map((source) => <li><a href={source.href}>{source.title}</a></li>)}
+      </ul>
+    </section>
+  </div>
+</SubpageLayout>
+
+<style>
+  .route-map {
+    color: var(--color-deep);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .route-map h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-block: 0 0.8rem;
+  }
+  .route-map p { margin-block: 0 0.85rem; }
+  .route-map a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+  .route-map a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .route-figure { margin: 0 0 1.75rem; }
+  .route-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+  }
+  .route-figure figcaption { margin-block-start: 0.6rem; }
+  .route-index ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 0.65rem;
+    margin: 0 0 1.35rem;
+    padding: 0;
+    list-style: none;
+  }
+  .route-index a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    height: 100%;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--color-earth-soft);
+    border-radius: 0.4rem;
+  }
+  .route-index small {
+    display: block;
+    font-size: inherit;
+  }
+  .route-number {
+    display: grid;
+    flex: 0 0 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    place-items: center;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .route-detail {
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--color-earth-soft);
+    scroll-margin-top: 5rem;
+  }
+  .route-detail ul,
+  .route-stops { padding-inline-start: 1.5rem; margin-block: 0.75rem 1rem; }
+  .route-stops { list-style: decimal; }
+  .route-detail ul { list-style: disc; }
+  .route-detail li + li { margin-block-start: 0.55rem; }
+  .route-stops h3 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+  .route-stops p { margin: 0; }
+</style>

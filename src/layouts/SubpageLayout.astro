@@ -44,6 +44,7 @@ const visitorDetails: Record<string, Place> = {
 
 interface Props {
   place?: Place;
+  analytics?: boolean;
   slug: string;
   title: string;
   description: string;
@@ -105,6 +106,7 @@ function renderText(text: string): string {
   alternates={alternates}
   imagePath={place?.photo}
   includeSchema={false}
+  analytics={Astro.props.analytics}
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbLd)}></script>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqLd)}></script>
@@ -135,6 +137,7 @@ function renderText(text: string): string {
 
   <!-- Content -->
   <main class="sub-main">
+    <slot name="content" />
     {place?.about && (
       <section class="sub-section">
         <h2 class="sub-h2">Sobre {place.name}</h2>

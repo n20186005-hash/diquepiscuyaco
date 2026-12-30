@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="690" viewBox="0 0 720 690" role="img" aria-labelledby="title description">
+  <title id="title">Mapa del Dique Piscu Yaco y Merlo</title>
+  <desc id="description">Cinco recorridos de norte a sur por Villa de Merlo, Carpintería, Los Molles, Villa Elena y Cortaderas. Dibujo esquemático, sin escala.</desc>
+  <rect width="720" height="690" rx="20" fill="#faf3e2"/>
+  <path d="M585 109c-61 57-25 127-54 184-29 58-63 96-38 177 13 44 14 90-38 174h265V99Z" fill="#dbe6c9"/>
+  <path d="M649 111c-49 59-20 109-66 188-32 54-31 91-17 154 12 61-9 111-35 163m156-472c-39 65-24 116-64 184-44 79 15 111-9 195-12 44-31 75-61 112m158-408c-51 72-35 129-25 189 10 55-11 95-31 144" fill="none" stroke="#a8b591" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#385341" font-family="Georgia, serif" font-weight="700">
+    <text x="40" y="66" font-size="38">Piscu Yaco y Merlo</text>
+    <text x="42" y="104" font-size="24">Cinco rutas en las sierras de San Luis</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M282 140c-9 38 9 80-4 126-14 49 10 77 12 112 2 53-36 117-25 179l9 89" stroke="#807458" stroke-width="10"/>
+    <path d="M282 140c-9 38 9 80-4 126-14 49 10 77 12 112 2 53-36 117-25 179l9 89" stroke="#f5d799" stroke-width="5"/>
+    <path d="M289 188q49 25 93 5l60-6" stroke="#8c3546" stroke-width="7" stroke-dasharray="9 7"/>
+    <path d="M289 206q45 54 92 24l61-43" stroke="#8a531c" stroke-width="7" stroke-dasharray="3 9"/>
+    <path d="M286 303l60 0c28 8 32 37 10 48l-65 22h87" stroke="#634886" stroke-width="7" stroke-dasharray="15 8"/>
+    <path d="M285 423q60 7 100-14l98-26 55-43" stroke="#2e674a" stroke-width="7" stroke-dasharray="17 7 3 7"/>
+    <path d="M167 478q45 26 107 22c-28 33 18 56 68 60l103-5" stroke="#176784" stroke-width="7" stroke-dasharray="10 6 3 6"/>
+  </g>
+  <g fill="#faf3e2" stroke="#40523a" stroke-width="3">
+    <circle cx="285" cy="188" r="7"/><circle cx="288" cy="303" r="7"/><circle cx="291" cy="373" r="7"/>
+    <circle cx="285" cy="423" r="7"/><circle cx="274" cy="500" r="7"/>
+    <circle cx="442" cy="187" r="6"/><circle cx="538" cy="340" r="6"/><circle cx="167" cy="478" r="6"/>
+  </g>
+  <path d="M522 514c-23 3-34 14-55 15-18 0-27 16-19 31 11 21 47 7 63 20 17 14 55 4 58-14 7-20-11-56-47-52Z" fill="#a8d6dc" stroke="#28788a" stroke-width="3"/>
+  <path d="M473 550c15 4 30 2 44-4m-21 17c16 4 31 3 48-2" fill="none" stroke="#fffbed" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#273b32" font-family="sans-serif" font-size="24" font-weight="700">
+    <text x="44" y="188">Villa de Merlo</text>
+    <text x="44" y="309">Carpintería</text>
+    <text x="44" y="378">Los Molles</text>
+    <text x="361" y="449">Villa Elena</text>
+    <text x="44" y="465">Cortaderas</text>
+    <text x="416" y="620">Dique Piscu Yaco</text>
+  </g>
+  <g fill="#40523a" font-family="sans-serif" font-size="18" font-weight="600">
+    <text x="457" y="185">Centro histórico</text>
+    <text x="394" y="246">Parque Recreativo</text>
+    <text x="447" y="325">Quebrada de Villa Elena</text>
+    <text x="292" y="628">RP 1</text>
+    <text x="591" y="456" transform="rotate(-77 591 456)">Sierras de los Comechingones</text>
+  </g>
+  <g fill="none" stroke="#40523a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M648 47v52m-8-42 8-10 8 10"/>
+  </g>
+  <text x="662" y="56" fill="#273b32" font-family="sans-serif" font-size="19" font-weight="700">N</text>
+  <g fill="#fff" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <circle cx="368" cy="167" r="16" fill="#8c3546"/><text x="368" y="167">1</text>
+    <circle cx="509" cy="394" r="16" fill="#2e674a"/><text x="509" y="394">2</text>
+    <circle cx="366" cy="560" r="16" fill="#176784"/><text x="366" y="560">3</text>
+    <circle cx="362" cy="235" r="16" fill="#8a531c"/><text x="362" y="235">4</text>
+    <circle cx="364" cy="338" r="16" fill="#634886"/><text x="364" y="338">5</text>
+  </g>
+</svg>

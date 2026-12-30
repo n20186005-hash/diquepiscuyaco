@@ -7,6 +7,7 @@ import { generateSchema } from '../lib/schema';
 
 interface Props {
   locale: Locale;
+  analytics?: boolean;
   title: string;
   description: string;
   pathOverride?: string;
@@ -95,11 +96,13 @@ const xDefault = alternates.es || Object.values(alternates)[0] || canonical;
       )
     }
   </head>
-  <body>
+  <body data-analytics-off={Astro.props.analytics === false ? 'true' : undefined}>
     <slot />
     <script>
       import '../scripts/site';
-      import '../scripts/analytics-consent.js';
+      if (!document.body.hasAttribute('data-analytics-off')) {
+        void import('../scripts/analytics-consent.js');
+      }
     </script>
   </body>
 </html>
